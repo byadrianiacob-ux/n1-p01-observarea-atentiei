@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{margin:0;background:#F4EFE4;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;}
+::selection{background:rgba(200,162,74,.28);}
+textarea::placeholder,input::placeholder{color:#B7B1A3;font-style:italic;}
+@keyframes ihaRise{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:none;}}
+</style>
+</helmet>
+
+<div id="ihaTopbar" style="position:fixed;top:0;left:0;right:0;height:50px;z-index:60;background:rgba(22,42,58,.95);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:space-between;padding:0 24px;border-bottom:1px solid rgba(200,162,74,.32);">
+  <div style="display:flex;align-items:center;gap:11px;min-width:0;">
+    <img src="assets/logo-gold.png" alt="" style="width:22px;height:22px;object-fit:contain;flex:none;">
+    <span style="font:700 10.5px/1 'Aptos','Segoe UI',system-ui,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:#D9BE6F;white-space:nowrap;">N1 · Prezență</span>
+  </div>
+  <div style="display:flex;align-items:center;gap:10px;">
+    <span style="display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:#C8A24A;color:#162A3A;font:700 11px/1 'Aptos','Segoe UI',system-ui,sans-serif;letter-spacing:.02em;">P01</span>
+    <span style="font:500 12px/1 'Aptos','Segoe UI',system-ui,sans-serif;letter-spacing:.04em;color:#F4EFE4;white-space:nowrap;">Observarea Atenției</span>
+    <span style="margin:0 6px;color:rgba(217,190,111,.4);font:400 13px/1 'Aptos','Segoe UI',system-ui,sans-serif;">→</span>
+    <span style="font:500 12px/1 'Aptos','Segoe UI',system-ui,sans-serif;letter-spacing:.04em;color:rgba(217,190,111,.55);white-space:nowrap;">P02 · Atenția Mentală</span>
+  </div>
+  <div style="display:flex;align-items:center;gap:9px;min-width:64px;justify-content:flex-end;">
+    <span id="ihaPct" style="font:600 11px/1 'Aptos','Segoe UI',system-ui,sans-serif;letter-spacing:.06em;color:#D9BE6F;">0%</span>
+  </div>
+  <div style="position:absolute;left:0;right:0;bottom:0;height:2px;background:rgba(200,162,74,.16);">
+    <div id="ihaProgressFill" style="height:100%;width:100%;transform:scaleX(0);transform-origin:left center;background:linear-gradient(90deg,#C8A24A,#D9BE6F);transition:transform .12s linear;"></div>
+  </div>
+</div>
+
+<div id="ihaDoc" style="padding:50px 20px 70px;">
+
+<!-- ============ COVER ============ -->
+<section data-screen-label="Copertă" id="cover" style="position:relative;overflow:hidden;width:100%;max-width:860px;margin:14px auto 60px;background:#162A3A;border-radius:6px;box-shadow:0 30px 80px -30px rgba(22,42,58,.55);padding:88px 72px 56px;min-height:940px;display:flex;flex-direction:column;">
+  <img src="assets/logo-ghost.png" alt="" style="position:absolute;right:-130px;bottom:-120px;width:560px;opacity:.05;pointer-events:none;">
+  <div style="position:absolute;inset:18px;border:1px solid rgba(200,162,74,.28);border-radius:4px;pointer-events:none;"></div>
+
+  <div style="position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;">
+    <img src="assets/logo-gold.png" alt="Inner Human Architecture" style="width:96px;height:96px;object-fit:contain;margin-bottom:30px;">
+    <div style="font:700 11px/1 'Aptos','Segoe UI',system-ui,sans-serif;letter-spacing:.34em;text-transform:uppercase;color:#C8A24A;">Inner Human Architecture™</div>
+    <div style="font:500 11px/1 'Aptos','Segoe UI',system-ui,sans-serif;letter-spacing:.30em;text-transform:uppercase;color:rgba(217,190,111,.6);margin-top:9px;">Individual</div>
+  </div>
+
+  <div style="position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;margin-top:auto;padding:60px 0;">
+    <div style="display:flex;align-items:center;gap:14px;color:#D9BE6F;font:600 12px/1 'Aptos','Segoe UI',system-ui,sans-serif;letter-spacing:.26em;text-transform:uppercase;">
+      <span style="width:34px;height:1px;background:rgba(217,190,111,.5);"></span>
+      <span>Nivelul 1 · Prezență — P01</span>
+      <span style="width:34px;height:1px;background:rgba(217,190,111,.5);"></span>
+    </div>
+    <h1 style="font:600 92px/1.0 'Aptos Display','Aptos','Segoe UI',system-ui,sans-serif;color:#FAF7EF;margin:26px 0 0;letter-spacing:-.015em;">Observarea<br>Atenției</h1>
+    <p style="font:500 italic 26px/1.4 'Aptos Display','Aptos','Segoe UI',system-ui,sans-serif;color:#D9BE6F;margin:26px 0 0;">„Unde este atenția mea acum?”</p>
+  </div>
+
+  <div style="position:relative;margin-top:auto;">
+    <div style="height:1px;background:linear-gradient(90deg,transparent,rgba(200,162,74,.4),transparent);margin-bottom:26px;"></div>
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;">
+      <div style="font:400 13px/1.7 'Aptos','Segoe UI',system-ui,sans-serif;color:rgba(244,239,228,.62);">
+        Workbook de practică și integrare<br>
+        <span style="color:rgba(217,190,111,.7);">~60 min de citit · 3 zile de practică</span>
+      </div>
+      <div style="font:400 12px/1.6 'Aptos','Segoe UI',system-ui,sans-serif;color:rgba(244,239,228,.45);text-align:right;">
+        © 2026 Adrian Iacob<br>Toate drepturile rezervate
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CUPRINS ============ -->
+<section data-screen-label="Cuprins" id="cuprins" style="position:relative;width:100%;max-width:860px;margin:0 auto 38px;background:#FAF7EF;border:1px solid rgba(200,162,74,.22);border-radius:5px;box-shadow:0 18px 50px -28px rgba(22,42,58,.3);padding:64px 72px;">
+  <div style="font:700 11px/1 'Aptos','Segoe UI',system-ui,sans-serif;letter-spacing:.28em;text-transform:uppercase;color:#C8A24A;">Inner Human Architecture™ Individual</div>
+  <h2 style="font:600 46px/1.05 'Aptos Display','Aptos','Segoe UI',system-ui,sans-serif;color:#162A3A;margin:12px 0 6px;letter-spacing:-.01em;">Cuprinsul pasului</h2>
+  <p style="font:400 15px/1.6 'Aptos','Segoe UI',system-ui,sans-serif;color:#7A7468;margin:0 0 34px;max-width:560px;">Parcurge pașii în ordine. Citește lecția, lucrează exercițiile, ține jurnalul trei zile și încheie cu reflecția și autoevaluarea.</p>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:0 56px;">
+    <div>
+      <div style="font:700 11px/1 'Aptos','Segoe UI',system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#C8A24A;border-bottom:1px solid rgba(200,162,74,.3);padding-bottom:10px;margin-bottom:6px;">Înțelegere</div>
+      <a href="#overview" style="display:flex;align-items:baseline;gap:14px;text-decoration:none;padding:11px 0;border-bottom:1px solid rgba(122,116,104,.14);"><span style="font:500 13px/1 'Aptos','Segoe UI',system-ui,sans-serif;color:#C8A24A;width:24px;flex:none;">01</span><span style="font:500 15px/1.3 'Aptos','Segoe UI',system-ui,sans-serif;color:#162A3A;">Prezentare generală</span></a>
+      <a href="#lectie" style="display:flex;align-items:baseline;gap:14px;text-decoration:none;padding:11px 0;border-bottom:1px solid rgba(122,116,104,.14);"><span style="font:500 13px/1 'Aptos','Segoe UI',system-ui,sans-serif;color:#C8A24A;width:24px;flex:none;">02</span><span style="font:500 15px/1.3 'Aptos','Segoe UI',system-ui,sans-serif;color:#162A3A;">Lecția — Observarea Atenției</span></a>
+      <a href="#dece" style="display:flex;align-items:baseline;gap:14px;text-decoration:none;padding:11px 0;border-bottom:1px solid rgba(122,116,104,.14);"><span style="font:500 13px/1 'Aptos','Segoe UI',system-ui,sans-serif;color:#C8A24A;width:24px;flex:none;">03</span><span style="font:500 15px/1.3 'Aptos','Segoe UI',system-ui,sans-serif;color:#162A3A;">De ce începem cu prezența?</span></a>
+      <a href="#primulpas" style="display:flex;align-items:baseline;gap:14px;text-decoration:none;padding:11px 0;border-bottom:1px solid rgba(122,116,104,.14);"><span style="font:500 13px/1 'Aptos','Segoe UI',system-ui,sans-serif;color:#C8A24A;width:24px;flex:none;">04</span><span style="font:500 15px/1.3 'Aptos','Segoe UI',system-ui,sans-serif;color:#162A3A;">Primul pas al evoluției</span></a>
+      <a href="#bineaivenit" style="display:flex;align-items:baseline;gap:14px;text-decoration:none;padding:11px 0;border-bottom:1px solid rgba(122,116,104,.14);"><span style="font:500 13px/1 'Aptos','Segoe UI',system-ui,sans-serif;color:#C8A24A;width:24px;flex:none;">05</span><span style="font:500 15px/1.3 'Aptos','Segoe UI',system-ui,sans-serif;color:#162A3A;">Bine ai venit în P01</span></a>
+      <div style="font:700 11px/1 'Aptos','Segoe UI',system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#C8A24A;border-bottom:1px solid rgba(200,162,74,.3);padding-bottom:10px;margin:26px 0 6px;">Exerciții</div>
+      <a href="#ex1" style="display:flex;align-items:baseline;gap:14px;text-decoration:none;padding:11px 0;border-bottom:1px solid rgba(122,116,104,.14);"><span style="font:500 13px/1 'Aptos','Segoe UI',system-ui,sans-serif;color:#C8A24A;width:24px;flex:none;">E1</span><span style="font:500 15px/1.3 'Aptos','Segoe UI',system-ui,sans-serif;color:#162A3A;">Unde este atenția mea acum?</span></a>
+      <a href="#ex2" style="display:flex;align-items:baseline;gap:14px;text-decoration:none;padding:11px 0;border-bottom:1px solid rgba(122,116,104,.14);"><span style="font:500 13px/1 'Aptos','Segoe UI',system-ui,sans-serif;color:#C8A24A;width:24px;flex:none;">E2</span><span style="font:500 15px/1.3 'Aptos','Segoe UI',system-ui,sans-serif;color:#162A3A;">Pilot Automat vs. Prezență</span></a>
+      <a href="#ex3" style="display:flex;align-items:baseline;gap:14px;text-decoration:none;padding:11px 0;border-bottom:1px solid rgba(122,116,104,.14);"><span style="font:500 13px/1 'Aptos','Segoe UI',system-ui,sans-serif;color:#C8A24A;width:24px;flex:none;">E3</span><span style="font:500 15px/1.3 'Aptos','Segoe UI',system-ui,sans-serif;color:#162A3A;">Momente de Prezență</span></a>
+    </div>
+    <div>
+      <a href="#ex4" style="display:flex;align-items:baseline;gap:14px;text-decoration:none;padding:11px 0;border-bottom:1px solid rgba(122,116,104,.14);margin-top:27px;"><span style="font:500 13px/1 'Aptos','Segoe UI',system-ui,sans-serif;color:#C8A24A;width:24px;flex:none;">E4</span><span style="font:500 15px/1.3 'Aptos','Segoe UI',system-ui,sans-serif;color:#162A3A;">Observ fără să schimb</span></a>
+      <a href="#ex5" style="display:flex;align-items:baseline;gap:14px;text-decoration:none;padding:11px 0;border-bottom:1px solid rgba(122,116,104,.14);"><span style="font:500 13px/1 'Aptos','Segoe UI',system-ui,sans-serif;color:#C8A24A;width:24px;flex:none;">E5</span><span style="font:500 15px/1.3 'Aptos','Segoe UI',system-ui,sans-serif;color:#162A3A;">Revenirea Conștientă</span></a>
+      <div style="font:700 11px/1 'Aptos','Segoe UI',system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#C8A24A;border-bottom:1px solid rgba(200,162,74,.3);padding-bottom:10px;margin:26px 0 6px;">Practică & jurnal</div>
+      <a href="#practica" style="display:flex;align-items:baseline;gap:14px;text-decoration:none;padding:11px 0;border-bottom:1px solid rgba(122,116,104,.14);"><span style="font:500 13px/1 'Aptos','Segoe UI',system-ui,sans-serif;color:#C8A24A;width:24px;flex:none;">06</span><span style="font:500 15px/1.3 'Aptos','Segoe UI',system-ui,sans-serif;color:#162A3A;">Practica în viața reală</span></a>
+      <a href="#jurnal1" style="display:flex;align-items:baseline;gap:14px;text-decoration:none;padding:11px 0;border-bottom:1px solid rgba(122,116,104,.14);"><span style="font:500 13px/1 'Aptos','Segoe UI',system-ui,sans-serif;color:#C8A24A;width:24px;flex:none;">07</span><span style="font:500 15px/1.3 'Aptos','Segoe UI',system-ui,sans-serif;color:#162A3A;">Jurnal de observare — 3 zile</span></a>
+      <div style="font:700 11px/1 'Aptos','Segoe UI',system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#C8A24A;border-bottom:1px solid rgba(200,162,74,.3);padding-bottom:10px;margin:26px 0 6px;">Integrare</div>
+      <a href="#reflectie" style="display:flex;align-items:baseline;gap:14px;text-decoration:none;padding:11px 0;border-bottom:1px solid rgba(122,116,104,.14);"><span style="font:500 13px/1 'Aptos','Segoe UI',system-ui,sans-serif;color:#C8A24A;width:24px;flex:none;">08</span><span style="font:500 15px/1.3 'Aptos','Segoe UI',system-ui,sans-serif;color:#162A3A;">Reflecție de integrare</span></a>
+      <a href="#descoperit" style="display:flex;align-items:baseline;gap:14px;text-decoration:none;padding:11px 0;border-bottom:1px solid rgba(122,116,104,.14);"><span style="font:500 13px/1 'Aptos','Segoe UI',system-ui,sans-serif;color:#C8A24A;width:24px;flex:none;">09</span><span style="font:500 15px/1.3 'Aptos','Segoe UI',system-ui,sans-serif;color:#162A3A;">Ce am observat despre mine</span></a>
+      <a href="#autoeval" style="display:flex;align-items:baseline;gap:14px;text-decoration:none;padding:11px 0;border-bottom:1px solid rgba(122,116,104,.14);"><span style="font:500 13px/1 'Aptos','Segoe UI',system-ui,sans-serif;color:#C8A24A;width:24px;flex:none;">10</span><span style="font:500 15px/1.3 'Aptos','Segoe UI',system-ui,sans-serif;color:#162A3A;">Autoevaluare</span></a>
+      <a href="#final" style="display:flex;align-items:baseline;gap:14px;text-decoration:none;padding:11px 0;border-bottom:1px solid rgba(122,116,104,.14);"><span style="font:500 13px/1 'Aptos','Segoe UI',system-ui,sans-serif;color:#C8A24A;width:24px;flex:none;">11</span><span style="font:500 15px/1.3 'Aptos','Segoe UI',system-ui,sans-serif;color:#162A3A;">Evaluare finală & finalizare</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PREZENTARE GENERALĂ ============ -->
+<section data-screen-label="Prezentare generală" id="overview" style="position:relative;width:100%;max-width:860px;margin:0 auto 38px;background:#FAF7EF;border:1px solid rgba(200,162,74,.22);border-radius:5px;box-shadow:0 18px 50px -28px rgba(22,42,58,.3);padding:60px 72px;">
+  <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:20px;">
+    <div style="font:700 11px/1 'Aptos','Segoe UI',system-ui,sans-serif;letter-spacing:.28em;text-transform:uppercase;color:#C8A24A;">Inner Human Architecture™ Individual</div>
+    <span style="font:600 10px/1 'Aptos','Segoe UI',system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#7A7468;white-space:nowrap;">01 · Prezentare</span>
+  </div>
+  <h2 style="font:600 46px/1.05 'Aptos Display','Aptos','Segoe UI',system-ui,sans-serif;color:#162A3A;margin:14px 0 4px;letter-spacing:-.01em;">Prezentare generală</h2>
+  <p style="font:500 16px/1.4 'Aptos','Segoe UI',system-ui,sans-serif;color:#7A7468;margin:0;">N1 — Prezență &nbsp;|&nbsp; P01 — Observarea Atenției</p>
+
+  <div style="height:1px;background:linear-gradient(90deg,rgba(200,162,74,.45),rgba(200,162,74,0));margin:30px 0;"></div>
+
+  <div style="font:700 11.5px/1 'Aptos','Segoe UI',system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#C8A24A;margin:0 0 10px;">Obiectivul pasului</div>
+  <p style="font:600 26px/1.35 'Aptos Display','Aptos','Segoe UI',system-ui,sans-serif;color:#162A3A;margin:0 0 10px;">Observarea atenției și revenirea conștientă în prezent.</p>
+  <p style="font:400 16px/1.72 'Aptos','Segoe UI',system-ui,sans-serif;color:#2C3138;margin:0;max-width:620px;">Să observ unde este atenția mea în acest moment și să învăț să revin conștient în prezent.</p>
+
+  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:34px 0;">
+    <div style="background:#F4EFE4;border:1px solid rgba(200,162,74,.25);border-radius:4px;padding:20px 18px;">
+      <div style="font:700 10px/1 'Aptos','Segoe UI',system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#C8A24A;">Citire</div>
+      <div style="font:600 30px/1 'Aptos Display','Aptos','Segoe UI',system-ui,sans-serif;color:#162A3A;margin-top:10px;">10<span style="font-size:15px;color:#7A7468;"> min</span></div>
+    </div>
+    <div style="background:#F4EFE4;border:1px solid rgba(200,162,74,.25);border-radius:4px;padding:20px 18px;">
+      <div style="font:700 10px/1 'Aptos','Segoe UI',system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#C8A24A;">Exerciții</div>
+      <div style="font:600 30px/1 'Aptos Display','Aptos','Segoe UI',system-ui,sans-serif;color:#162A3A;margin-top:10px;">20–30<span style="font-size:15px;color:#7A7468;"> min</span></div>
+    </div>
+    <div style="background:#F4EFE4;border:1px solid rgba(200,162,74,.25);border-radius:4px;padding:20px 18px;">
+      <div style="font:700 10px/1 'Aptos','Segoe UI',system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#C8A24A;">Jurnal</div>
+      <div style="font:600 30px/1 'Aptos Display','Aptos','Segoe UI',system-ui,sans-serif;color:#162A3A;margin-top:10px;">3<span style="font-size:15px;color:#7A7468;"> zile</span></div>
+    </div>
+    <div style="background:#162A3A;border:1px solid #162A3A;border-radius:4px;padding:20px 18px;">
+      <div style="font:700 10px/1 'Aptos','Segoe UI',system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#D9BE6F;">Total</div>
+      <div style="font:600 30px/1 'Aptos Display','Aptos','Segoe UI',system-ui,sans-serif;color:#FAF7EF;margin-top:10px;">~60<span style="font-size:15px;color:rgba(244,239,228,.6);"> min / 3 zile</span></div>
+    </div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:26px;">
+    <div>
+      <label style="display:block;font:500 14px/1 'Aptos','Segoe UI',system-ui,sans-serif;color:#162A3A;margin:0 0 8px;letter-spacing:.01em;">Numele meu</label>
+      <input data-field="name" type="text" placeholder="Scrie numele tău" style="display:block;width:100%;font:400 15px/1 'Aptos','Segoe UI',system-ui,sans-serif;color:#162A3A;background:#FFFDF8;border:1px solid rgba(200,162,74,.32);border-radius:4px;padding:12px 15px;outline:none;transition:border-color .15s,box-shadow .15s;" style-focus="border-color:#C8A24A;box-shadow:0 0 0 3px rgba(200,162,74,.14);">
+    </div>
+    <div>
+      <label style="display:block;font:500 14px/1 'Aptos','Segoe UI',system-ui,sans-serif;color:#162A3A;margin:0 0 8px;letter-spacing:.01em;">Data începerii</label>
+      <input data-field="startdate" type="text" placeholder="ZZ / LL / AAAA" style="display:block;width:100%;font:400 15px/1 'Aptos','Segoe UI',system-ui,sans-serif;color:#162A3A;background:#FFFDF8;border:1px solid rgba(200,162,74,.32);border-radius:4px;padding:12px 15px;outline:none;transition:border-color .15s,box-shadow .15s;" style-focus="border-color:#C8A24A;box-shadow:0 0 0 3px rgba(200,162,74,.14);">
+    </div>
+  </div>
+
+  <div style="background:#F4EFE4;border:1px solid rgba(200,162,74,.25);border-left:3px solid #C8A24A;border-radius:4px;padding:24px 26px;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;">
+    <div style="flex:1;min-width:260px;">
+      <div style="font:700 11.5px/1 'Aptos','Segoe UI',system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#C8A24A;margin:0 0 8px;">Evaluare inițială</div>
+      <p style="font:400 16px/1.6 'Aptos','Segoe UI',system-ui,sans-serif;color:#2C3138;margin:0;">Pe o scală de la 0 la 10: cât de prezent mă consider în viața de zi cu zi?</p>
+    </div>
+    <div style="display:flex;align-items:baseline;gap:8px;">
+      <input data-field="eval_initial" type="text" inputmode="numeric" placeholder="–" style="width:74px;text-align:center;font:600 26px/1 'Aptos Display','Aptos','Segoe UI',system-ui,sans-serif;color:#162A3A;background:#FFFDF8;border:1px solid rgba(200,162,74,.4);border-radius:4px;padding:12px 8px;outline:none;" style-focus="border-color:#C8A24A;box-shadow:0 0 0 3px rgba(200,162,74,.14);">
+      <span style="font:600 22px/1 'Aptos Display','Aptos','Segoe UI',system-ui,sans-serif;color:#7A7468;">/ 10</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LECȚIA ============ -->
+<section data-screen-label="Lecția — Observarea Atenției" id="lectie" style="position:relative;width:100%;max-width:860px;margin:0 auto 38px;background:#FAF7EF;border:1px solid rgba(200,162,74,.22);border-radius:5px;box-shadow:0 18px 50px -28px rgba(22,42,58,.3);padding:60px 72px;">
+  <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:20px;">
+    <div style="font:700 11px/1 'Aptos','Segoe UI',system-ui,sans-serif;letter-spacing:.28em;text-transform:uppercase;color:#C8A24A;">Lecția N1 · P01</div>
+    <span style="font:600 10px/1 'Aptos','Segoe UI',system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#7A7468;white-space:nowrap;">02 · Lecție</span>
+  </div>
+  <h2 style="font:600 56px/1.02 'Aptos Display','Aptos','Segoe UI',system-ui,sans-serif;color:#162A3A;margin:14px 0 0;letter-spacing:-.015em;">Observarea Atenției</h2>
+  <p style="font:500 italic 23px/1.4 'Aptos Display','Aptos','Segoe UI',system-ui,sans-serif;color:#C8A24A;margin:10px 0 0;">Unde este atenția mea acum?</p>
+
+  <div style="height:1px;background:linear-gradient(90deg,rgba(200,162,74,.45),rgba(200,162,74,0));margin:30px 0;"></div>
+
+  <div style="font:700 11.5px/1 'Aptos','Segoe UI',system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#C8A24A;margin:0 0 14px;">Competența dezvoltată</div>
+  <p style="font:400 16px/1.7 'Aptos','Segoe UI',system-ui,sans-serif;color:#2C3138;margin:0 0 16px;">La finalul acestui pas pot:</p>
+  <ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px;">
+    <li style="position:relative;padding-left:28px;font:400 16.5px/1.55 'Aptos','Segoe UI',system-ui,sans-serif;color:#2C3138;"><span style="position:absolute;left:0;top:8px;width:8px;height:8px;border:1.5px solid #C8A24A;border-radius:50%;"></span>observa în mod conștient unde se află atenția mea;</li>
+    <li style="position:relative;padding-left:28px;font:400 16.5px/1.55 'Aptos','Segoe UI',system-ui,sans-serif;color:#2C3138;"><span style="position:absolute;left:0;top:8px;width:8px;height:8px;border:1.5px solid #C8A24A;border-radius:50%;"></span>identifica mai rapid momentele în care funcționez pe pilot automat;</li>
+    <li style="position:relative;padding-left:28px;font:400 16.5px/1.55 'Aptos','Segoe UI',system-ui,sans-serif;color:#2C3138;"><span style="position:absolute;left:0;top:8px;width:8px;height:8px;border:1.5px solid #C8A24A;border-radius:50%;"></span>reveni mai conștient în prezent;</li>
+    <li style="position:relative;padding-left:28px;font:400 16.5px/1.55 'Aptos','Segoe UI',system-ui,sans-serif;color:#2C3138;"><span style="position:absolute;left:0;top:8px;width:8px;height:8px;border:1.5px solid #C8A24A;border-radius:50%;"></span>descrie experiența mea fără să mă judec.</li>
+  </ul>
+  <p style="font:500 italic 18px/1.5 'Aptos Display','Aptos','Segoe UI',system-ui,sans-serif;color:#162A3A;margin:26px 0 0;padding-top:22px;border-top:1px solid rgba(122,116,104,.18);">Aceasta este prima competență fundamentală din Nivelul 1 — Prezență.</p>
+</section>
+
+<!-- ============ DE CE PREZENȚA ============ -->
+<section data-screen-label="De ce începem cu prezența?" id="dece" style="position:relative;width:100%;max-width:860px;margin:0 auto 38px;background:#FAF7EF;border:1px solid rgba(200,162,74,.22);border-radius:5px;box-shadow:0 18px 50px -28px rgba(22,42,58,.3);padding:60px 72px;">
+  <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:20px;">
+    <div style="font:700 11px/1 'Aptos','Segoe UI',system-ui,sans-serif;letter-spacing:.28em;text-transform:uppercase;color:#C8A24A;">Inner Human Architecture™ Individual</div>
+    <span style="font:600 10px/1 'Aptos','Segoe UI',system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#7A7468;white-space:nowrap;">03 · Lecție</span>
+  </div>
+  <h2 style="font:600 46px/1.05 'Aptos Display','Aptos','Segoe UI',system-ui,sans-serif;color:#162A3A;margin:14px 0 24px;letter-spacing:-.01em;">De ce începem cu prezența?</h2>
+
+  <p style="font:500 22px/1.5 'Aptos Display','Aptos','Segoe UI',system-ui,sans-serif;color:#162A3A;margin:0 0 18px;max-width:640px;">Înainte să putem înțelege ce se întâmplă în interiorul nostru și în alegerile noastre, este nevoie să observăm un lucru simplu: <em style="color:#C8A24A;">unde este atenția noastră acum?</em></p>
+  <p style="font:400 16px/1.72 'Aptos','Segoe UI',system-ui,sans-serif;color:#2C3138;margin:0 0 14px;">De multe ori trăim fără să observăm unde este atenția noastră. Uneori este în trecut. Alteori este în viitor. Uneori este prinsă în trecut, viitor, reacții automate sau în ceea ce se întâmplă în jur.</p>
+  <p style="font:400 16px/1.72 'Aptos','Segoe UI',system-ui,sans-serif;color:#2C3138;margin:0 0 28px;">Acest lucru este normal. Nu este o problemă care trebuie rezolvată. Este doar ceva ce poate fi observat.</p>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px;">
+    <div style="background:#F4EFE4;border:1px solid rgba(200,162,74,.25);border-radius:4px;padding:26px 26px 28px;">
+      <div style="font:700 11px/1 'Aptos','Segoe UI',system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#C8A24A;margin:0 0 10px;">Ce este prezența?</div>
+      <div style="font:600 19px/1.35 'Aptos Display','Aptos','Segoe UI',system-ui,sans-serif;color:#162A3A;margin:0 0 12px;">Prezența nu înseamnă perfecțiune.</div>
+      <p style="font:400 14.5px/1.65 'Aptos','Segoe UI',system-ui,sans-serif;color:#2C3138;margin:0 0 14px;">Nu înseamnă liniște permanentă. Nu înseamnă control asupra experienței. Prezența înseamnă să observi ce se întâmplă acum.</p>
+      <ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px;">
+        <li style="position:relative;padding-left:22px;font:400 14px/1.55 'Aptos','Segoe UI',system-ui,sans-serif;color:#2C3138;"><span style="position:absolute;left:0;top:7px;width:6px;height:6px;border:1.5px solid #C8A24A;border-radius:50%;"></span>Prezența începe în momentul în care observi unde este atenția ta.</li>
+        <li style="position:relative;padding-left:22px;font:400 14px/1.55 'Aptos','Segoe UI',system-ui,sans-serif;color:#2C3138;"><span style="position:absolute;left:0;top:7px;width:6px;height:6px;border:1.5px solid #C8A24A;border-radius:50%;"></span>Observarea este primul act de conștientizare.</li>
+      </ul>
+    </div>
+    <div style="background:#162A3A;border-radius:4px;padding:26px 26px 28px;">
+      <div style="font:700 11px/1 'Aptos','Segoe UI',system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#D9BE6F;margin:0 0 10px;">Ce este pilotul automat?</div>
+      <div style="font:600 19px/1.35 'Aptos Display','Aptos','Segoe UI',system-ui,sans-serif;color:#FAF7EF;margin:0 0 12px;">Funcționarea fără observarea procesului.</div>
+      <p style="font:400 14.5px/1.65 'Aptos','Segoe UI',system-ui,sans-serif;color:rgba(244,239,228,.78);margin:0;">Pilotul automat apare atunci când funcționăm fără să observăm că funcționăm. Funcționăm. Reacționăm. Acționăm. Dar nu observăm procesul în timp ce se desfășoară.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PRIMUL PAS AL EVOLUȚIEI ============ -->
+<section data-screen-label="Primul pas al evoluției" id="primulpas" style="position:relative;width:100%;max-width:860px;margin:0 auto 38px;background:#FAF7EF;border:1px solid rgba(200,162,74,.22);border-radius:5px;box-shadow:0 18px 50px -28px rgba(22,42,58,.3);padding:60px 72px;">
+  <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:20px;">
+    <div style="font:700 11px/1 'Aptos','Segoe UI',system-ui,sans-serif;letter-spacing:.28em;text-transform:uppercase;color:#C8A24A;">Inner Human Architecture™ Individual</div>
+    <span style="font:600 10px/1 'Aptos','Segoe UI',system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#7A7468;white-space:nowrap;">04 · Lecție</span>
+  </div>
+  <h2 style="font:600 46px/1.05 'Aptos Display','Aptos','Segoe UI',system-ui,sans-serif;color:#162A3A;margin:14px 0 24px;letter-spacing:-.01em;">Primul pas al evoluției</h2>
+
+  <p style="font:400 16px/1.72 'Aptos','Segoe UI',system-ui,sans-serif;color:#2C3138;margin:0 0 14px;">În Inner Human Architecture™, primul pas nu este schimbarea. Nu este controlul. Nu este performanța.</p>
+  <p style="font:600 30px/1.25 'Aptos Display','Aptos','Segoe UI',system-ui,sans-serif;color:#C8A24A;margin:0 0 14px;">Primul pas este observarea.</p>
+  <p style="font:400 16px/1.72 'Aptos','Segoe UI',system-ui,sans-serif;color:#2C3138;margin:0 0 28px;">Înainte să schimbi ceva, trebuie să vezi ce există. Înainte să alegi o direcție nouă, trebuie să observi unde te afli acum.</p>
+
+  <div style="font:700 11.5px/1 'Aptos','Segoe UI',system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#C8A24A;margin:0 0 14px;">Ce urmăresc în acest pas?</div>
+  <p style="font:400 16px/1.7 'Aptos','Segoe UI',system-ui,sans-serif;color:#2C3138;margin:0 0 14px;">Pe parcursul acestui pas observ:</p>
+  <ul style="list-style:none;margin:0 0 26px;padding:0;display:flex;flex-direction:column;gap:11px;">
+    <li style="position:relative;padding-left:28px;font:400 16px/1.55 'Aptos','Segoe UI',system-ui,sans-serif;color:#2C3138;"><span style="position:absolute;left:0;top:8px;width:8px;height:8px;border:1.5px solid #C8A24A;border-radius:50%;"></span>unde se află atenția mea;</li>
+    <li style="position:relative;padding-left:28px;font:400 16px/1.55 'Aptos','Segoe UI',system-ui,sans-serif;color:#2C3138;"><span style="position:absolute;left:0;top:8px;width:8px;height:8px;border:1.5px solid #C8A24A;border-radius:50%;"></span>când funcționez pe pilot automat;</li>
+    <li style="position:relative;padding-left:28px;font:400 16px/1.55 'Aptos','Segoe UI',system-ui,sans-serif;color:#2C3138;"><span style="position:absolute;left:0;top:8px;width:8px;height:8px;border:1.5px solid #C8A24A;border-radius:50%;"></span>când sunt prezent;</li>
+    <li style="position:relative;padding-left:28px;font:400 16px/1.55 'Aptos','Segoe UI',system-ui,sans-serif;color:#2C3138;"><span style="position:absolute;left:0;top:8px;width:8px;height:8px;border:1.5px solid #C8A24A;border-radius:50%;"></span>cum revin conștient în prezent;</li>
+    <li style="position:relative;padding-left:28px;font:400 16px/1.55 'Aptos','Segoe UI',system-ui,sans-serif;color:#2C3138;"><span style="position:absolute;left:0;top:8px;width:8px;height:8px;border:1.5px solid #C8A24A;border-radius:50%;"></span>ce observ pentru prima dată despre propria mea experiență.</li>
+  </ul>
+
+  <div style="background:#F4EFE4;border:1px solid rgba(200,162,74,.25);border-left:3px solid #C8A24A;border-radius:4px;padding:22px 26px;">
+    <div style="font:700 11.5px/1 'Aptos','Segoe UI',system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#C8A24A;margin:0 0 8px;">Locul acestui pas</div>
+    <p style="font:400 15.5px/1.65 'Aptos','Segoe UI',system-ui,sans-serif;color:#2C3138;margin:0;">Acesta este primul pas al Nivelului 1 — Prezență. În Inner Human Architecture™, prezența reprezintă fundamentul întregii arhitecturi interioare.</p>
+  </div>
+</section>
+
+<!-- ============ RESPIRO 1 ============ -->
+<section data-screen-label="Respiro" style="position:relative;overflow:hidden;width:100%;max-width:860px;margin:0 auto 38px;background:#162A3A;border-radius:5px;box-shadow:0 18px 50px -28px rgba(22,42,58,.45);padding:84px 72px;text-align:center;">
+  <img src="assets/logo-ghost.png" alt="" style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:320px;opacity:.05;pointer-events:none;">
+  <div style="position:relative;font:700 11px/1 'Aptos','Segoe UI',system-ui,sans-serif;letter-spacing:.34em;text-transform:uppercase;color:#C8A24A;margin-bottom:26px;">Respiro</div>
+  <p style="position:relative;font:500 italic 38px/1.35 'Aptos Display','Aptos','Segoe UI',system-ui,sans-serif;color:#FAF7EF;margin:0 auto;max-width:600px;">„Nu încerc să schimb nimic.<br>Observ. Atât.”</p>
+  <div style="position:relative;width:42px;height:1px;background:rgba(200,162,74,.55);margin:30px auto 0;"></div>
+</section>
+
+<!-- ============ BINE AI VENIT ============ -->
+<section data-screen-label="Bine ai venit în P01" id="bineaivenit" style="position:relative;width:100%;max-width:860px;margin:0 auto 38px;background:#FAF7EF;border:1px solid rgba(200,162,74,.22);border-radius:5px;box-shadow:0 18px 50px -28px rgba(22,42,58,.3);padding:60px 72px;">
+  <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:20px;">
+    <div style="font:700 11px/1 'Aptos','Segoe UI',system-ui,sans-serif;letter-spacing:.28em;text-transform:uppercase;color:#C8A24A;">Inner Human Architecture™ Individual</div>
+    <span style="font:600 10px/1 'Aptos','Segoe UI',system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#7A7468;white-space:nowrap;">05 · Orientare</span>
+  </div>
+  <h2 style="font:600 46px/1.05 'Aptos Display','Aptos','Segoe UI',system-ui,sans-serif;color:#162A3A;margin:14px 0 24px;letter-spacing:-.01em;">Bine ai venit în P01</h2>
+
+  <div style="font:700 11.5px/1 'Aptos','Segoe UI',system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#C8A24A;margin:0 0 10px;">Scop unic</div>
+  <p style="font:400 16px/1.7 'Aptos','Segoe UI',system-ui,sans-serif;color:#2C3138;margin:0 0 8px;">Acest workbook are un singur scop:</p>
+  <p style="font:600 25px/1.4 'Aptos Display','Aptos','Segoe UI',system-ui,sans-serif;color:#162A3A;margin:0 0 26px;max-width:600px;">Să observi unde este atenția ta și să înveți să revii în prezent.</p>
+
+  <ul style="list-style:none;margin:0 0 30px;padding:0;display:flex;flex-direction:column;gap:12px;">
+    <li style="position:relative;padding-left:28px;font:400 16px/1.55 'Aptos','Segoe UI',system-ui,sans-serif;color:#2C3138;"><span style="position:absolute;left:0;top:8px;width:8px;height:8px;border:1.5px solid #C8A24A;border-radius:50%;"></span><strong style="font-weight:600;color:#162A3A;">Observă.</strong> Nu analiza. Nu judeca. Nu compara.</li>
+    <li style="position:relative;padding-left:28px;font:400 16px/1.55 'Aptos','Segoe UI',system-ui,sans-serif;color:#2C3138;"><span style="position:absolute;left:0;top:8px;width:8px;height:8px;border:1.5px solid #C8A24A;border-radius:50%;"></span>Scrie primul răspuns care vine. Nu căuta răspunsul perfect.</li>
+    <li style="position:relative;padding-left:28px;font:400 16px/1.55 'Aptos','Segoe UI',system-ui,sans-serif;color:#2C3138;"><span style="position:absolute;left:0;top:8px;width:8px;height:8px;border:1.5px solid #C8A24A;border-radius:50%;"></span>Jurnalul se completează zilnic — câte 2–3 minute.</li>
+    <li style="position:relative;padding-left:28px;font:400 16px/1.55 'Aptos','Segoe UI',system-ui,sans-serif;color:#2C3138;"><span style="position:absolute;left:0;top:8px;width:8px;height:8px;border:1.5px solid #C8A24A;border-radius:50%;"></span>Dacă nu știi ce să scrii, scrie: <em style="color:#7A7468;">Nu știu.</em></li>
+  </ul>
+
+  <div style="background:#162A3A;border-radius:5px;padding:34px 36px;">
+    <div style="font:700 11px/1 'Aptos','Segoe UI',system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#D9BE6F;margin:0 0 14px;">Exercițiu de pornire — 30 de secunde</div>
+    <p style="font:500 italic 20px/1.4 'Aptos Display','Aptos','Segoe UI',system-ui,sans-serif;color:rgba(244,239,228,.85);margin:0 0 4px;">Oprește-te. Nu schimba nimic.</p>
+    <p style="font:600 30px/1.25 'Aptos Display','Aptos','Segoe UI',system-ui,sans-serif;color:#FAF7EF;margin:0 0 22px;">Unde este atenția mea acum?</p>
+    <div style="display:flex;flex-wrap:wrap;gap:10px;">
+      <label style="display:inline-flex;align-items:center;gap:9px;font:500 14.5px/1 'Aptos','Segoe UI',system-ui,sans-serif;color:#FAF7EF;cursor:pointer;padding:10px 16px;background:rgba(244,239,228,.06);border:1px solid rgba(200,162,74,.4);border-radius:30px;"><input data-field="start_trecut" type="checkbox" style="width:16px;height:16px;accent-color:#C8A24A;cursor:pointer;margin:0;">Trecut</label>
+      <label style="display:inline-flex;align-items:center;gap:9px;font:500 14.5px/1 'Aptos','Segoe UI',system-ui,sans-serif;color:#FAF7EF;cursor:pointer;padding:10px 16px;background:rgba(244,239,228,.06);border:1px solid rgba(200,162,74,.4);border-radius:30px;"><input data-field="start_prezent" type="checkbox" style="width:16px;height:16px;accent-color:#C8A24A;cursor:pointer;margin:0;">Prezent</label>
+      <label style="display:inline-flex;align-items:center;gap:9px;font:500 14.5px/1 'Aptos','Segoe UI',system-ui,sans-serif;color:#FAF7EF;cursor:pointer;padding:10px 16px;background:rgba(244,239,228,.06);border:1px solid rgba(200,162,74,.4);border-radius:30px;"><input data-field="start_viitor" type="checkbox" style="width:16px;height:16px;accent-color:#C8A24A;cursor:pointer;margin:0;">Viitor</label>
+      <label style="display:inline-flex;align-items:center;gap:9px;font:500 14.5px/1 'Aptos','Segoe UI',system-ui,sans-serif;color:#FAF7EF;cursor:pointer;padding:10px 16px;background:rgba(244,239,228,.06);border:1px solid rgba(200,162,74,.4);border-radius:30px;"><input data-field="start_nustiu" type="checkbox" style="width:16px;height:16px;accent-color:#C8A24A;cursor:pointer;margin:0;">Nu știu</label>
+      <label style="display:inline-flex;align-items:center;gap:9px;font:500 14.5px/1 'Aptos','Segoe UI',system-ui,sans-serif;color:#FAF7EF;cursor:pointer;padding:10px 16px;background:rgba(244,239,228,.06);border:1px solid rgba(200,162,74,.4);border-radius:30px;"><input data-field="start_multe" type="checkbox" style="width:16px;height:16px;accent-color:#C8A24A;cursor:pointer;margin:0;">Mai multe locuri</label>
+    </div>
+  </div>
+</section>
+
+<!-- ============ EXERCIȚIUL 1 ============ -->
+<section data-screen-label="Exercițiul 1" id="ex1" style="position:relative;width:100%;max-width:860px;margin:0 auto 38px;background:#FAF7EF;border:1px solid rgba(200,162,74,.22);border-radius:5px;box-shadow:0 18px 50px -28px rgba(22,42,58,.3);padding:60px 72px;">
+  <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:20px;">
+    <div style="display:flex;align-items:center;gap:14px;"><span style="display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:50%;border:1.5px solid #C8A24A;font:600 18px/1 'Aptos Display','Aptos','Segoe UI',system-ui,sans-serif;color:#C8A24A;">1</span><div style="font:700 11px/1 'Aptos','Segoe UI',system-ui,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:#C8A24A;">Exercițiul 1</div></div>
+    <span style="font:600 10px/1 'Aptos','Segoe UI',system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#7A7468;white-space:nowrap;">Exercițiu</span>
+  </div>
+  <h2 style="font:600 44px/1.06 'Aptos Display','Aptos','Segoe UI',system-ui,sans-serif;color:#162A3A;margin:16px 0 6px;letter-spacing:-.01em;">Unde este atenția mea acum?</h2>
+  <p style="font:400 15.5px/1.6 'Aptos','Segoe UI',system-ui,sans-serif;color:#7A7468;margin:0 0 28px;"><strong style="color:#C8A24A;font-weight:600;">Primul act de observare.</strong> Observă lumea ta interioară exact acum. Nu ieri. Nu mâine. Acum.</p>
+
+  <div style="margin:0 0 18px;"><label style="display:block;font:500 15.5px/1.45 'Aptos','Segoe UI',system-ui,sans-serif;color:#162A3A;margin:0 0 9px;">Ce observ în mine în acest moment?</label><textarea data-field="ex1_q1" rows="2" placeholder="Scrie primul răspuns care vine…" style="display:block;width:100%;resize:none;overflow:hidden;font:400 15px/1.7 'Aptos','Segoe UI',system-ui,sans-serif;color:#2C3138;background:#FFFDF8;border:1px solid rgba(200,162,74,.32);border-radius:4px;padding:12px 15px;min-height:62px;outline:none;transition:border-color .15s,box-shadow .15s;" style-focus="border-color:#C8A24A;box-shadow:0 0 0 3px rgba(200,162,74,.14);"></textarea></div>
+  <div style="margin:0 0 18px;"><label style="display:block;font:500 15.5px/1.45 'Aptos','Segoe UI',system-ui,sans-serif;color:#162A3A;margin:0 0 9px;">Unde este atenția mea? <span style="color:#7A7468;font-weight:400;">(trecut / prezent / viitor)</span></label><textarea data-field="ex1_q2" rows="2" placeholder="Scrie primul răspuns care vine…" style="display:block;width:100%;resize:none;overflow:hidden;font:400 15px/1.7 'Aptos','Segoe UI',system-ui,sans-serif;color:#2C3138;background:#FFFDF8;border:1px solid rgba(200,162,74,.32);border-radius:4px;padding:12px 15px;min-height:62px;outline:none;transition:border-color .15s,box-shadow .15s;" style-focus="border-color:#C8A24A;box-shadow:0 0 0 3px rgba(200,162,74,.14);"></textarea></div>
+  <div style="margin:0 0 18px;"><label style="display:block;font:500 15.5px/1.45 'Aptos','Segoe UI',system-ui,sans-serif;color:#162A3A;margin:0 0 9px;">Ce ocupă cel mai mult spațiu în atenția mea acum?</label><textarea data-field="ex1_q3" rows="2" placeholder="Scrie primul răspuns care vine…" style="display:block;width:100%;resize:none;overflow:hidden;font:400 15px/1.7 'Aptos','Segoe UI',system-ui,sans-serif;color:#2C3138;background:#FFFDF8;border:1px solid rgba(200,162,74,.32);border-radius:4px;padding:12px 15px;min-height:62px;outline:none;transition:border-color .15s,box-shadow .15s;" style-focus="border-color:#C8A24A;box-shadow:0 0 0 3px rgba(200,162,74,.14);"></textarea></div>
+  <div style="margin:0;"><label style="display:block;font:500 15.5px/1.45 'Aptos','Segoe UI',system-ui,sans-serif;color:#162A3A;margin:0 0 9px;">Ce observ pentru prima dată?</label><textarea data-field="ex1_q4" rows="2" placeholder="Scrie primul răspuns care vine…" style="display:block;width:100%;resize:none;overflow:hidden;font:400 15px/1.7 'Aptos','Segoe UI',system-ui,sans-serif;color:#2C3138;background:#FFFDF8;border:1px solid rgba(200,162,74,.32);border-radius:4px;padding:12px 15px;min-height:62px;outline:none;transition:border-color .15s,box-shadow .15s;" style-focus="border-color:#C8A24A;box-shadow:0 0 0 3px rgba(200,162,74,.14);"></textarea></div>
+</section>
+
+<!-- ============ EXERCIȚIUL 2 ============ -->
+<section data-screen-label="Exercițiul 2" id="ex2" style="position:relative;width:100%;max-width:860px;margin:0 auto 38px;background:#FAF7EF;border:1px solid rgba(200,162,74,.22);border-radius:5px;box-shadow:0 18px 50px -28px rgba(22,42,58,.3);padding:60px 72px;">
+  <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:20px;">
+    <div style="display:flex;align-items:center;gap:14px;"><span style="display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:50%;border:1.5px solid #C8A24A;font:600 18px/1 'Aptos Display','Aptos','Segoe UI',system-ui,sans-serif;color:#C8A24A;">2</span><div style="font:700 11px/1 'Aptos','Segoe UI',system-ui,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:#C8A24A;">Exercițiul 2</div></div>
+    <span style="font:600 10px/1 'Aptos','Segoe UI',system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#7A7468;white-space:nowrap;">Exercițiu</span>
+  </div>
+  <h2 style="font:600 44px/1.06 'Aptos Display','Aptos','Segoe UI',system-ui,sans-serif;color:#162A3A;margin:16px 0 24px;letter-spacing:-.01em;">Pilot Automat vs. Prezență</h2>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:0 0 28px;">
+    <div style="background:#F4EFE4;border:1px solid rgba(200,162,74,.25);border-radius:4px;padding:22px 24px;">
+      <div style="font:700 11px/1 'Aptos','Segoe UI',system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#7A7468;margin:0 0 10px;">Pilot automat</div>
+      <p style="font:400 15px/1.6 'Aptos','Segoe UI',system-ui,sans-serif;color:#2C3138;margin:0;">Faci lucruri, gândești, reacționezi — dar nu ești acolo ca observator.</p>
+    </div>
+    <div style="background:#162A3A;border-radius:4px;padding:22px 24px;">
+      <div style="font:700 11px/1 'Aptos','Segoe UI',system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#D9BE6F;margin:0 0 10px;">Prezență conștientă</div>
+      <p style="font:400 15px/1.6 'Aptos','Segoe UI',system-ui,sans-serif;color:rgba(244,239,228,.82);margin:0;">Există un spațiu mic între tine și ce se întâmplă. Observi.</p>
+    </div>
+  </div>
+
+  <div style="margin:0 0 18px;"><label style="display:block;font:500 15.5px/1.45 'Aptos','Segoe UI',system-ui,sans-serif;color:#162A3A;margin:0 0 9px;">O situație recentă când am funcționat pe pilot automat:</label><textarea data-field="ex2_q1" rows="2" placeholder="Scrie primul răspuns care vine…" style="display:block;width:100%;resize:none;overflow:hidden;font:400 15px/1.7 'Aptos','Segoe UI',system-ui,sans-serif;color:#2C3138;background:#FFFDF8;border:1px solid rgba(200,162,74,.32);border-radius:4px;padding:12px 15px;min-height:62px;outline:none;transition:border-color .15s,box-shadow .15s;" style-focus="border-color:#C8A24A;box-shadow:0 0 0 3px rgba(200,162,74,.14);"></textarea></div>
+  <div style="margin:0 0 24px;"><label style="display:block;font:500 15.5px/1.45 'Aptos','Segoe UI',system-ui,sans-serif;color:#162A3A;margin:0 0 9px;">Un moment recent când am fost prezent. Ce era diferit?</label><textarea data-field="ex2_q2" rows="2" placeholder="Scrie primul răspuns care vine…" style="display:block;width:100%;resize:none;overflow:hidden;font:400 15px/1.7 'Aptos','Segoe UI',system-ui,sans-serif;color:#2C3138;background:#FFFDF8;border:1px solid rgba(200,162,74,.32);border-radius:4px;padding:12px 15px;min-height:62px;outline:none;transition:border-color .15s,box-shadow .15s;" style-focus="border-color:#C8A24A;box-shadow:0 0 0 3px rgba(200,162,74,.14);"></textarea></div>
+
+  <label style="display:block;font:500 15.5px/1.45 'Aptos','Segoe UI',system-ui,sans-serif;color:#162A3A;margin:0 0 12px;">Pilotul meu automat apare cel mai des când:</label>
+  <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
+    <label style="display:inline-flex;align-items:center;gap:9px;font:500 14.5px/1 'Aptos','Segoe UI',system-ui,sans-serif;color:#162A3A;cursor:pointer;padding:10px 16px;background:#FFFDF8;border:1px solid rgba(200,162,74,.3);border-radius:30px;"><input data-field="ex2_grabesc" type="checkbox" style="width:16px;height:16px;accent-color:#C8A24A;cursor:pointer;margin:0;">Mă grăbesc</label>
+    <label style="display:inline-flex;align-items:center;gap:9px;font:500 14.5px/1 'Aptos','Segoe UI',system-ui,sans-serif;color:#162A3A;cursor:pointer;padding:10px 16px;background:#FFFDF8;border:1px solid rgba(200,162,74,.3);border-radius:30px;"><input data-field="ex2_obosit" type="checkbox" style="width:16px;height:16px;accent-color:#C8A24A;cursor:pointer;margin:0;">Sunt obosit</label>
+    <label style="display:inline-flex;align-items:center;gap:9px;font:500 14.5px/1 'Aptos','Segoe UI',system-ui,sans-serif;color:#162A3A;cursor:pointer;padding:10px 16px;background:#FFFDF8;border:1px solid rgba(200,162,74,.3);border-radius:30px;"><input data-field="ex2_rutina" type="checkbox" style="width:16px;height:16px;accent-color:#C8A24A;cursor:pointer;margin:0;">Fac rutină</label>
+    <div style="display:inline-flex;align-items:center;gap:10px;font:500 14.5px/1 'Aptos','Segoe UI',system-ui,sans-serif;color:#162A3A;"><span>Altceva:</span><input data-field="ex2_altceva" type="text" placeholder="…" style="width:220px;font:400 14.5px/1 'Aptos','Segoe UI',system-ui,sans-serif;color:#162A3A;background:#FFFDF8;border:1px solid rgba(200,162,74,.32);border-radius:4px;padding:9px 13px;outline:none;" style-focus="border-color:#C8A24A;box-shadow:0 0 0 3px rgba(200,162,74,.14);"></div>
+  </div>
+</section>
+
+<!-- ============ EXERCIȚIUL 3 ============ -->
+<section data-screen-label="Exercițiul 3" id="ex3" style="position:relative;width:100%;max-width:860px;margin:0 auto 38px;background:#FAF7EF;border:1px solid rgba(200,162,74,.22);border-radius:5px;box-shadow:0 18px 50px -28px rgba(22,42,58,.3);padding:60px 72px;">
+  <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:20px;">
+    <div style="display:flex;align-items:center;gap:14px;"><span style="display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:50%;border:1.5px solid #C8A24A;font:600 18px/1 'Aptos Display','Aptos','Segoe UI',system-ui,sans-serif;color:#C8A24A;">3</span><div style="font:700 11px/1 'Aptos','Segoe UI',system-ui,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:#C8A24A;">Exercițiul 3</div></div>
+    <span style="font:600 10px/1 'Aptos','Segoe UI',system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#7A7468;white-space:nowrap;">Exercițiu</span>
+  </div>
+  <h2 style="font:600 44px/1.06 'Aptos Display','Aptos','Segoe UI',system-ui,sans-serif;color:#162A3A;margin:16px 0 6px;letter-spacing:-.01em;">Momente de Prezență în Ziua Mea</h2>
+  <p style="font:400 15.5px/1.6 'Aptos','Segoe UI',system-ui,sans-serif;color:#7A7468;margin:0 0 26px;max-width:640px;"><strong style="color:#C8A24A;font-weight:600;">Când am fost prezent?</strong> Notează 3–5 momente recente în care ai simțit că ești prezent — oricât de scurte. Dacă nu identifici momente, scrie: <em>Nu am observat încă.</em> Aceasta este o observare valoroasă.</p>
+
+  <div style="display:flex;flex-direction:column;gap:12px;margin:0 0 24px;">
+    <div style="display:flex;align-items:center;gap:14px;"><span style="font:600 16px/1 'Aptos Display','Aptos','Segoe UI',system-ui,sans-serif;color:#C8A24A;width:74px;flex:none;letter-spacing:.04em;">Momentul 1</span><input data-field="ex3_m1" type="text" placeholder="…" style="flex:1;font:400 15px/1 'Aptos','Segoe UI',system-ui,sans-serif;color:#162A3A;background:#FFFDF8;border:1px solid rgba(200,162,74,.32);border-radius:4px;padding:11px 14px;outline:none;" style-focus="border-color:#C8A24A;box-shadow:0 0 0 3px rgba(200,162,74,.14);"></div>
+    <div style="display:flex;align-items:center;gap:14px;"><span style="font:600 16px/1 'Aptos Display','Aptos','Segoe UI',system-ui,sans-serif;color:#C8A24A;width:74px;flex:none;letter-spacing:.04em;">Momentul 2</span><input data-field="ex3_m2" type="text" placeholder="…" style="flex:1;font:400 15px/1 'Aptos','Segoe UI',system-ui,sans-serif;color:#162A3A;background:#FFFDF8;border:1px solid rgba(200,162,74,.32);border-radius:4px;padding:11px 14px;outline:none;" style-focus="border-color:#C8A24A;box-shadow:0 0 0 3px rgba(200,162,74,.14);"></div>
+    <div style="display:flex;align-items:center;gap:14px;"><span style="font:600 16px/1 'Aptos Display','Aptos','Segoe UI',system-ui,sans-serif;color:#C8A24A;width:74px;flex:none;letter-spacing:.04em;">Momentul 3</span><input data-field="ex3_m3" type="text" placeholder="…" style="flex:1;font:400 15px/1 'Aptos','Segoe UI',system-ui,sans-serif;color:#162A3A;background:#FFFDF8;border:1px solid rgba(200,162,74,.32);border-radius:4px;padding:11px 14px;outline:none;" style-focus="border-color:#C8A24A;box-shadow:0 0 0 3px rgba(200,162,74,.14);"></div>
+    <div style="display:flex;align-items:center;gap:14px;"><span style="font:600 16px/1 'Aptos Display','Aptos','Segoe UI',system-ui,sans-serif;color:#C8A24A;width:74px;flex:none;letter-spacing:.04em;">Momentul 4</span><input data-field="ex3_m4" type="text" placeholder="…" style="flex:1;font:400 15px/1 'Aptos','Segoe UI',system-ui,sans-serif;color:#162A3A;background:#FFFDF8;border:1px solid rgba(200,162,74,.32);border-radius:4px;padding:11px 14px;outline:none;" style-focus="border-color:#C8A24A;box-shadow:0 0 0 3px rgba(200,162,74,.14);"></div>
+    <div style="display:flex;align-items:center;gap:14px;"><span style="font:600 16px/1 'Aptos Display','Aptos','Segoe UI',system-ui,sans-serif;color:#C8A24A;width:74px;flex:none;letter-spacing:.04em;">Momentul 5</span><input data-field="ex3_m5" type="text" placeholder="…" style="flex:1;font:400 15px/1 'Aptos','Segoe UI',system-ui,sans-serif;color:#162A3A;background:#FFFDF8;border:1px solid rgba(200,162,74,.32);border-radius:4px;padding:11px 14px;outline:none;" style-focus="border-color:#C8A24A;box-shadow:0 0 0 3px rgba(200,162,74,.14);"></div>
+  </div>
+
+  <div style="margin:0;"><label style="display:block;font:500 15.5px/1.45 'Aptos','Segoe UI',system-ui,sans-serif;color:#162A3A;margin:0 0 9px;">Ce au în comun aceste momente?</label><textarea data-field="ex3_comun" rows="2" placeholder="Scrie primul răspuns care vine…" style="display:block;width:100%;resize:none;overflow:hidden;font:400 15px/1.7 'Aptos','Segoe UI',system-ui,sans-serif;color:#2C3138;background:#FFFDF8;border:1px solid rgba(200,162,74,.32);border-radius:4px;padding:12px 15px;min-height:62px;outline:none;transition:border-color .15s,box-shadow .15s;" style-focus="border-color:#C8A24A;box-shadow:0 0 0 3px rgba(200,162,74,.14);"></textarea></div>
+</section>
+
+<!-- ============ EXERCIȚIUL 4 ============ -->
+<section data-screen-label="Exercițiul 4" id="ex4" style="position:relative;width:100%;max-width:860px;margin:0 auto 38px;background:#FAF7EF;border:1px solid rgba(200,162,74,.22);border-radius:5px;box-shadow:0 18px 50px -28px rgba(22,42,58,.3);padding:60px 72px;">
+  <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:20px;">
+    <div style="display:flex;align-items:center;gap:14px;"><span style="display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:50%;border:1.5px solid #C8A24A;font:600 18px/1 'Aptos Display','Aptos','Segoe UI',system-ui,sans-serif;color:#C8A24A;">4</span><div style="font:700 11px/1 'Aptos','Segoe UI',system-ui,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:#C8A24A;">Exercițiul 4</div></div>
+    <span style="font:600 10px/1 'Aptos','Segoe UI',system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#7A7468;white-space:nowrap;">Exercițiu</span>
+  </div>
+  <h2 style="font:600 44px/1.06 'Aptos Display','Aptos','Segoe UI',system-ui,sans-serif;color:#162A3A;margin:16px 0 6px;letter-spacing:-.01em;">Observ fără să schimb</h2>
+  <p style="font:400 15.5px/1.6 'Aptos','Segoe UI',system-ui,sans-serif;color:#7A7468;margin:0 0 26px;max-width:640px;"><strong style="color:#C8A24A;font-weight:600;">Rolul observatorului — identificare → observare.</strong> În acest exercițiu nu corectezi experiența. Înveți să o formulezi din rolul observatorului.</p>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:0 0 28px;">
+    <div style="background:#F4EFE4;border:1px solid rgba(200,162,74,.25);border-radius:4px;padding:22px 24px;">
+      <div style="font:700 11px/1 'Aptos','Segoe UI',system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#7A7468;margin:0 0 14px;">Identificare</div>
+      <p style="font:400 italic 16px/1.6 'Aptos Display','Aptos','Segoe UI',system-ui,sans-serif;color:#2C3138;margin:0 0 8px;">„Sunt pierdut.”</p>
+      <p style="font:400 italic 16px/1.6 'Aptos Display','Aptos','Segoe UI',system-ui,sans-serif;color:#2C3138;margin:0 0 8px;">„Nu pot fi prezent.”</p>
+      <p style="font:400 italic 16px/1.6 'Aptos Display','Aptos','Segoe UI',system-ui,sans-serif;color:#2C3138;margin:0;">„Atenția mea pleacă des.”</p>
+    </div>
+    <div style="background:#162A3A;border-radius:4px;padding:22px 24px;">
+      <div style="font:700 11px/1 'Aptos','Segoe UI',system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#D9BE6F;margin:0 0 14px;">Observare</div>
+      <p style="font:400 italic 16px/1.6 'Aptos Display','Aptos','Segoe UI',system-ui,sans-serif;color:#FAF7EF;margin:0 0 8px;">„Observ că mă simt pierdut.”</p>
+      <p style="font:400 italic 16px/1.6 'Aptos Display','Aptos','Segoe UI',system-ui,sans-serif;color:#FAF7EF;margin:0 0 8px;">„Observ că îmi este greu să rămân cu atenția în prezent.”</p>
+      <p style="font:400 italic 16px/1.6 'Aptos Display','Aptos','Segoe UI',system-ui,sans-serif;color:#FAF7EF;margin:0;">„Observ că atenția mea s-a mutat.”</p>
+    </div>
+  </div>
+
+  <div style="margin:0 0 18px;"><label style="display:block;font:500 15.5px/1.45 'Aptos','Segoe UI',system-ui,sans-serif;color:#162A3A;margin:0 0 9px;">Trei lucruri pe care le observ în mine acum — fără să le judec:</label><textarea data-field="ex4_q1" rows="3" placeholder="Scrie primul răspuns care vine…" style="display:block;width:100%;resize:none;overflow:hidden;font:400 15px/1.7 'Aptos','Segoe UI',system-ui,sans-serif;color:#2C3138;background:#FFFDF8;border:1px solid rgba(200,162,74,.32);border-radius:4px;padding:12px 15px;min-height:84px;outline:none;transition:border-color .15s,box-shadow .15s;" style-focus="border-color:#C8A24A;box-shadow:0 0 0 3px rgba(200,162,74,.14);"></textarea></div>
+  <div style="margin:0;"><label style="display:block;font:500 15.5px/1.45 'Aptos','Segoe UI',system-ui,sans-serif;color:#162A3A;margin:0 0 9px;">Ce este diferit când observ fără să judec?</label><textarea data-field="ex4_q2" rows="2" placeholder="Scrie primul răspuns care vine…" style="display:block;width:100%;resize:none;overflow:hidden;font:400 15px/1.7 'Aptos','Segoe UI',system-ui,sans-serif;color:#2C3138;background:#FFFDF8;border:1px solid rgba(200,162,74,.32);border-radius:4px;padding:12px 15px;min-height:62px;outline:none;transition:border-color .15s,box-shadow .15s;" style-focus="border-color:#C8A24A;box-shadow:0 0 0 3px rgba(200,162,74,.14);"></textarea></div>
+</section>
+
+<!-- ============ EXERCIȚIUL 5 ============ -->
+<section data-screen-label="Exercițiul 5" id="ex5" style="position:relative;width:100%;max-width:860px;margin:0 auto 38px;background:#FAF7EF;border:1px solid rgba(200,162,74,.22);border-radius:5px;box-shadow:0 18px 50px -28px rgba(22,42,58,.3);padding:60px 72px;">
+  <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:20px;">
+    <div style="display:flex;align-items:center;gap:14px;"><span style="display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:50%;border:1.5px solid #C8A24A;font:600 18px/1 'Aptos Display','Aptos','Segoe UI',system-ui,sans-serif;color:#C8A24A;">5</span><div style="font:700 11px/1 'Aptos','Segoe UI',system-ui,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:#C8A24A;">Exercițiul 5</div></div>
+    <span style="font:600 10px/1 'Aptos','Segoe UI',system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#7A7468;white-space:nowrap;">Exercițiu</span>
+  </div>
+  <h2 style="font:600 44px/1.06 'Aptos Display','Aptos','Segoe UI',system-ui,sans-serif;color:#162A3A;margin:16px 0 24px;letter-spacing:-.01em;">Revenirea Conștientă</h2>
+
+  <div style="font:700 11.5px/1 'Aptos','Segoe UI',system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#C8A24A;margin:0 0 16px;">Învățând să te întorci — pașii revenirii</div>
+  <div style="display:flex;flex-direction:column;gap:2px;margin:0 0 30px;">
+    <div style="display:flex;gap:18px;align-items:flex-start;padding:14px 0;border-bottom:1px solid rgba(122,116,104,.16);"><span style="font:600 20px/1.2 'Aptos Display','Aptos','Segoe UI',system-ui,sans-serif;color:#C8A24A;width:30px;flex:none;">01</span><p style="font:400 16px/1.55 'Aptos','Segoe UI',system-ui,sans-serif;color:#2C3138;margin:0;"><strong style="font-weight:600;color:#162A3A;">Observ:</strong> atenția mea a plecat.</p></div>
+    <div style="display:flex;gap:18px;align-items:flex-start;padding:14px 0;border-bottom:1px solid rgba(122,116,104,.16);"><span style="font:600 20px/1.2 'Aptos Display','Aptos','Segoe UI',system-ui,sans-serif;color:#C8A24A;width:30px;flex:none;">02</span><p style="font:400 16px/1.55 'Aptos','Segoe UI',system-ui,sans-serif;color:#2C3138;margin:0;"><strong style="font-weight:600;color:#162A3A;">Nu judec:</strong> este normal.</p></div>
+    <div style="display:flex;gap:18px;align-items:flex-start;padding:14px 0;border-bottom:1px solid rgba(122,116,104,.16);"><span style="font:600 20px/1.2 'Aptos Display','Aptos','Segoe UI',system-ui,sans-serif;color:#C8A24A;width:30px;flex:none;">03</span><p style="font:400 16px/1.55 'Aptos','Segoe UI',system-ui,sans-serif;color:#2C3138;margin:0;"><strong style="font-weight:600;color:#162A3A;">Revin:</strong> simt greutatea corpului, ascult un sunet din jur sau observ o respirație — și aduc atenția înapoi în prezent.</p></div>
+    <div style="display:flex;gap:18px;align-items:flex-start;padding:14px 0;"><span style="font:600 20px/1.2 'Aptos Display','Aptos','Segoe UI',system-ui,sans-serif;color:#C8A24A;width:30px;flex:none;">04</span><p style="font:400 16px/1.55 'Aptos','Segoe UI',system-ui,sans-serif;color:#2C3138;margin:0;"><strong style="font-weight:600;color:#162A3A;">Observ:</strong> ce este prezent acum?</p></div>
+  </div>
+
+  <div style="margin:0 0 18px;"><label style="display:block;font:500 15.5px/1.45 'Aptos','Segoe UI',system-ui,sans-serif;color:#162A3A;margin:0 0 9px;">Când îmi este cel mai greu să revin în prezent?</label><textarea data-field="ex5_q1" rows="2" placeholder="Scrie primul răspuns care vine…" style="display:block;width:100%;resize:none;overflow:hidden;font:400 15px/1.7 'Aptos','Segoe UI',system-ui,sans-serif;color:#2C3138;background:#FFFDF8;border:1px solid rgba(200,162,74,.32);border-radius:4px;padding:12px 15px;min-height:62px;outline:none;transition:border-color .15s,box-shadow .15s;" style-focus="border-color:#C8A24A;box-shadow:0 0 0 3px rgba(200,162,74,.14);"></textarea></div>
+  <div style="margin:0 0 18px;"><label style="display:block;font:500 15.5px/1.45 'Aptos','Segoe UI',system-ui,sans-serif;color:#162A3A;margin:0 0 9px;">Notează o dată când ai reușit să revii în prezent:</label><textarea data-field="ex5_q2" rows="2" placeholder="Scrie primul răspuns care vine…" style="display:block;width:100%;resize:none;overflow:hidden;font:400 15px/1.7 'Aptos','Segoe UI',system-ui,sans-serif;color:#2C3138;background:#FFFDF8;border:1px solid rgba(200,162,74,.32);border-radius:4px;padding:12px 15px;min-height:62px;outline:none;transition:border-color .15s,box-shadow .15s;" style-focus="border-color:#C8A24A;box-shadow:0 0 0 3px rgba(200,162,74,.14);"></textarea></div>
+  <div style="margin:0;"><label style="display:block;font:500 15.5px/1.45 'Aptos','Segoe UI',system-ui,sans-serif;color:#162A3A;margin:0 0 9px;">Ce ai observat după acea revenire?</label><textarea data-field="ex5_q3" rows="2" placeholder="Scrie primul răspuns care vine…" style="display:block;width:100%;resize:none;overflow:hidden;font:400 15px/1.7 'Aptos','Segoe UI',system-ui,sans-serif;color:#2C3138;background:#FFFDF8;border:1px solid rgba(200,162,74,.32);border-radius:4px;padding:12px 15px;min-height:62px;outline:none;transition:border-color .15s,box-shadow .15s;" style-focus="border-color:#C8A24A;box-shadow:0 0 0 3px rgba(200,162,74,.14);"></textarea></div>
+</section>
+
+<!-- ============ RESPIRO 2 ============ -->
+<section data-screen-label="Respiro" style="position:relative;overflow:hidden;width:100%;max-width:860px;margin:0 auto 38px;background:#162A3A;border-radius:5px;box-shadow:0 18px 50px -28px rgba(22,42,58,.45);padding:84px 72px;text-align:center;">
+  <img src="assets/logo-ghost.png" alt="" style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:320px;opacity:.05;pointer-events:none;">
+  <div style="position:relative;font:700 11px/1 'Aptos','Segoe UI',system-ui,sans-serif;letter-spacing:.34em;text-transform:uppercase;color:#C8A24A;margin-bottom:26px;">Respiro</div>
+  <p style="position:relative;font:500 italic 38px/1.35 'Aptos Display','Aptos','Segoe UI',system-ui,sans-serif;color:#FAF7EF;margin:0 auto;max-width:600px;">„Observarea este<br>primul act de conștientizare.”</p>
+  <div style="position:relative;width:42px;height:1px;background:rgba(200,162,74,.55);margin:30px auto 0;"></div>
+</section>
+
+<!-- ============ PRACTICA ============ -->
+<section data-screen-label="Practica în viața reală" id="practica" style="position:relative;width:100%;max-width:860px;margin:0 auto 38px;background:#FAF7EF;border:1px solid rgba(200,162,74,.22);border-radius:5px;box-shadow:0 18px 50px -28px rgba(22,42,58,.3);padding:60px 72px;">
+  <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:20px;">
+    <div style="font:700 11px/1 'Aptos','Segoe UI',system-ui,sans-serif;letter-spacing:.28em;text-transform:uppercase;color:#C8A24A;">Inner Human Architecture™ Individual</div>
+    <span style="font:600 10px/1 'Aptos','Segoe UI',system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#7A7468;white-space:nowrap;">06 · Practică</span>
+  </div>
+  <h2 style="font:600 46px/1.05 'Aptos Display','Aptos','Segoe UI',system-ui,sans-serif;color:#162A3A;margin:14px 0 6px;letter-spacing:-.01em;">Practica în viața reală</h2>
+  <p style="font:500 italic 21px/1.4 'Aptos Display','Aptos','Segoe UI',system-ui,sans-serif;color:#C8A24A;margin:0 0 26px;">Trei zile · de cel puțin 3 ori pe zi</p>
+
+  <p style="font:400 16px/1.7 'Aptos','Segoe UI',system-ui,sans-serif;color:#2C3138;margin:0 0 22px;max-width:640px;">Alege de cel puțin 3 ori pe zi un moment obișnuit. Scopul este să transferi observarea din workbook în viața reală.</p>
+
+  <div style="display:flex;flex-wrap:wrap;gap:10px;margin:0 0 28px;">
+    <label style="display:inline-flex;align-items:center;gap:9px;font:500 14.5px/1 'Aptos','Segoe UI',system-ui,sans-serif;color:#162A3A;cursor:pointer;padding:10px 16px;background:#FFFDF8;border:1px solid rgba(200,162,74,.3);border-radius:30px;"><input data-field="prac_apa" type="checkbox" style="width:16px;height:16px;accent-color:#C8A24A;cursor:pointer;margin:0;">când bei apă</label>
+    <label style="display:inline-flex;align-items:center;gap:9px;font:500 14.5px/1 'Aptos','Segoe UI',system-ui,sans-serif;color:#162A3A;cursor:pointer;padding:10px 16px;background:#FFFDF8;border:1px solid rgba(200,162,74,.3);border-radius:30px;"><input data-field="prac_mananci" type="checkbox" style="width:16px;height:16px;accent-color:#C8A24A;cursor:pointer;margin:0;">când mănânci</label>
+    <label style="display:inline-flex;align-items:center;gap:9px;font:500 14.5px/1 'Aptos','Segoe UI',system-ui,sans-serif;color:#162A3A;cursor:pointer;padding:10px 16px;background:#FFFDF8;border:1px solid rgba(200,162,74,.3);border-radius:30px;"><input data-field="prac_mergi" type="checkbox" style="width:16px;height:16px;accent-color:#C8A24A;cursor:pointer;margin:0;">când mergi</label>
+    <label style="display:inline-flex;align-items:center;gap:9px;font:500 14.5px/1 'Aptos','Segoe UI',system-ui,sans-serif;color:#162A3A;cursor:pointer;padding:10px 16px;background:#FFFDF8;border:1px solid rgba(200,162,74,.3);border-radius:30px;"><input data-field="prac_lucrezi" type="checkbox" style="width:16px;height:16px;accent-color:#C8A24A;cursor:pointer;margin:0;">când lucrezi</label>
+    <label style="display:inline-flex;align-items:center;gap:9px;font:500 14.5px/1 'Aptos','Segoe UI',system-ui,sans-serif;color:#162A3A;cursor:pointer;padding:10px 16px;background:#FFFDF8;border:1px solid rgba(200,162,74,.3);border-radius:30px;"><input data-field="prac_vorbesti" type="checkbox" style="width:16px;height:16px;accent-color:#C8A24A;cursor:pointer;margin:0;">când vorbești cu cineva</label>
+  </div>
+
+  <div style="background:#162A3A;border-radius:5px;padding:34px 36px;text-align:center;">
+    <p style="font:500 italic 18px/1.4 'Aptos Display','Aptos','Segoe UI',system-ui,sans-serif;color:rgba(244,239,228,.8);margin:0 0 6px;">Oprește-te 30 de secunde și întreabă-te:</p>
+    <p style="font:600 30px/1.25 'Aptos Display','Aptos','Segoe UI',system-ui,sans-serif;color:#FAF7EF;margin:0 0 16px;">Unde este atenția mea acum?</p>
+    <p style="font:400 14.5px/1.6 'Aptos','Segoe UI',system-ui,sans-serif;color:#D9BE6F;margin:0;">Nu schimba nimic. Observă. Notează observațiile în jurnalul de la final.</p>
+  </div>
+</section>
+
+<!-- ============ JURNAL ZIUA 1 ============ -->
+<section data-screen-label="Jurnal — Ziua 1" id="jurnal1" style="position:relative;overflow:hidden;width:100%;max-width:860px;margin:0 auto 38px;background:#FAF7EF;border:1px solid rgba(200,162,74,.22);border-radius:5px;box-shadow:0 18px 50px -28px rgba(22,42,58,.3);padding:60px 72px;">
+  <div style="display:flex;align-items:flex-start;gap:24px;margin:0 0 26px;">
+    <span style="font:600 72px/0.8 'Aptos Display','Aptos','Segoe UI',system-ui,sans-serif;color:rgba(200,162,74,.32);flex:none;">1</span>
+    <div style="padding-top:6px;">
+      <div style="font:700 11px/1 'Aptos','Segoe UI',system-ui,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:#C8A24A;margin:0 0 6px;">Jurnal de observare — Ziua 1</div>
+      <p style="font:400 14.5px/1.5 'Aptos','Segoe UI',system-ui,sans-serif;color:#7A7468;margin:0;">Completează în 2–3 minute. Scrie ce observi, nu ce crezi că ar trebui să observi.</p>
+    </div>
+  </div>
+  <div style="display:flex;align-items:center;gap:14px;margin:0 0 20px;max-width:340px;"><span style="font:600 15px/1 'Aptos Display','Aptos','Segoe UI',system-ui,sans-serif;color:#C8A24A;flex:none;letter-spacing:.04em;">Data</span><input data-field="j1_data" type="text" placeholder="ZZ / LL / AAAA" style="flex:1;font:400 15px/1 'Aptos','Segoe UI',system-ui,sans-serif;color:#162A3A;background:#FFFDF8;border:1px solid rgba(200,162,74,.32);border-radius:4px;padding:11px 14px;outline:none;" style-focus="border-color:#C8A24A;box-shadow:0 0 0 3px rgba(200,162,74,.14);"></div>
+
+  <div style="margin:0 0 18px;"><label style="display:block;font:500 15.5px/1.45 'Aptos','Segoe UI',system-ui,sans-serif;color:#162A3A;margin:0 0 9px;">Unde este atenția mea acum?</label><textarea data-field="j1_q1" rows="2" placeholder="Scrie ce observi…" style="display:block;width:100%;resize:none;overflow:hidden;font:400 15px/1.7 'Aptos','Segoe UI',system-ui,sans-serif;color:#2C3138;background:#FFFDF8;border:1px solid rgba(200,162,74,.32);border-radius:4px;padding:12px 15px;min-height:62px;outline:none;transition:border-color .15s,box-shadow .15s;" style-focus="border-color:#C8A24A;box-shadow:0 0 0 3px rgba(200,162,74,.14);"></textarea></div>
+  <div style="margin:0 0 22px;"><label style="display:block;font:500 15.5px/1.45 'Aptos','Segoe UI',system-ui,sans-serif;color:#162A3A;margin:0 0 9px;">Ce observ pentru prima dată despre unde se află atenția mea?</label><textarea data-field="j1_q2" rows="2" placeholder="Scrie ce observi…" style="display:block;width:100%;resize:none;overflow:hidden;font:400 15px/1.7 'Aptos','Segoe UI',system-ui,sans-serif;color:#2C3138;background:#FFFDF8;border:1px solid rgba(200,162,74,.32);border-radius:4px;padding:12px 15px;min-height:62px;outline:none;transition:border-color .15s,box-shadow .15s;" style-focus="border-color:#C8A24A;box-shadow:0 0 0 3px rgba(200,162,74,.14);"></textarea></div>
+
+  <label style="display:block;font:500 15px/1.45 'Aptos','Segoe UI',system-ui,sans-serif;color:#162A3A;margin:0 0 12px;">Am funcționat mai mult pe:</label>
+  <div style="display:flex;flex-wrap:wrap;gap:10px;">
+    <label style="display:inline-flex;align-items:center;gap:9px;font:500 14.5px/1 'Aptos','Segoe UI',system-ui,sans-serif;color:#162A3A;cursor:pointer;padding:10px 16px;background:#FFFDF8;border:1px solid rgba(200,162,74,.3);border-radius:30px;"><input data-field="j1_pilot" type="checkbox" style="width:16px;height:16px;accent-color:#C8A24A;cursor:pointer;margin:0;">Pilot automat</label>
+    <label style="display:inline-flex;align-items:center;gap:9px;font:500 14.5px/1 'Aptos','Segoe UI',system-ui,sans-serif;color:#162A3A;cursor:pointer;padding:10px 16px;background:#FFFDF8;border:1px solid rgba(200,162,74,.3);border-radius:30px;"><input data-field="j1_prezenta" type="checkbox" style="width:16px;height:16px;accent-color:#C8A24A;cursor:pointer;margin:0;">Prezență conștientă</label>
+    <label style="display:inline-flex;align-items:center;gap:9px;font:500 14.5px/1 'Aptos','Segoe UI',system-ui,sans-serif;color:#162A3A;cursor:pointer;padding:10px 16px;background:#FFFDF8;border:1px solid rgba(200,162,74,.3);border-radius:30px;"><input data-field="j1_mixt" type="checkbox" style="width:16px;height:16px;accent-color:#C8A24A;cursor:pointer;margin:0;">Mixt</label>
+  </div>
+</section>
+
+<!-- ============ JURNAL ZIUA 2 ============ -->
+<section data-screen-label="Jurnal — Ziua 2" id="jurnal2" style="position:relative;overflow:hidden;width:100%;max-width:860px;margin:0 auto 38px;background:#FAF7EF;border:1px solid rgba(200,162,74,.22);border-radius:5px;box-shadow:0 18px 50px -28px rgba(22,42,58,.3);padding:60px 72px;">
+  <div style="display:flex;align-items:flex-start;gap:24px;margin:0 0 26px;">
+    <span style="font:600 72px/0.8 'Aptos Display','Aptos','Segoe UI',system-ui,sans-serif;color:rgba(200,162,74,.32);flex:none;">2</span>
+    <div style="padding-top:6px;">
+      <div style="font:700 11px/1 'Aptos','Segoe UI',system-ui,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:#C8A24A;margin:0 0 6px;">Jurnal de observare — Ziua 2</div>
+      <p style="font:400 14.5px/1.5 'Aptos','Segoe UI',system-ui,sans-serif;color:#7A7468;margin:0;">Completează în 2–3 minute. Scrie ce observi, nu ce crezi că ar trebui să observi.</p>
+    </div>
+  </div>
+  <div style="display:flex;align-items:center;gap:14px;margin:0 0 20px;max-width:340px;"><span style="font:600 15px/1 'Aptos Display','Aptos','Segoe UI',system-ui,sans-serif;color:#C8A24A;flex:none;letter-spacing:.04em;">Data</span><input data-field="j2_data" type="text" placeholder="ZZ / LL / AAAA" style="flex:1;font:400 15px/1 'Aptos','Segoe UI',system-ui,sans-serif;color:#162A3A;background:#FFFDF8;border:1px solid rgba(200,162,74,.32);border-radius:4px;padding:11px 14px;outline:none;" style-focus="border-color:#C8A24A;box-shadow:0 0 0 3px rgba(200,162,74,.14);"></div>
+
+  <div style="margin:0 0 18px;"><label style="display:block;font:500 15.5px/1.45 'Aptos','Segoe UI',system-ui,sans-serif;color:#162A3A;margin:0 0 9px;">În ce moment am observat cel mai clar pilotul automat?</label><textarea data-field="j2_q1" rows="2" placeholder="Scrie ce observi…" style="display:block;width:100%;resize:none;overflow:hidden;font:400 15px/1.7 'Aptos','Segoe UI',system-ui,sans-serif;color:#2C3138;background:#FFFDF8;border:1px solid rgba(200,162,74,.32);border-radius:4px;padding:12px 15px;min-height:62px;outline:none;transition:border-color .15s,box-shadow .15s;" style-focus="border-color:#C8A24A;box-shadow:0 0 0 3px rgba(200,162,74,.14);"></textarea></div>
+  <div style="margin:0 0 22px;"><label style="display:block;font:500 15.5px/1.45 'Aptos','Segoe UI',system-ui,sans-serif;color:#162A3A;margin:0 0 9px;">Ce am observat despre acel moment?</label><textarea data-field="j2_q2" rows="2" placeholder="Scrie ce observi…" style="display:block;width:100%;resize:none;overflow:hidden;font:400 15px/1.7 'Aptos','Segoe UI',system-ui,sans-serif;color:#2C3138;background:#FFFDF8;border:1px solid rgba(200,162,74,.32);border-radius:4px;padding:12px 15px;min-height:62px;outline:none;transition:border-color .15s,box-shadow .15s;" style-focus="border-color:#C8A24A;box-shadow:0 0 0 3px rgba(200,162,74,.14);"></textarea></div>
+
+  <label style="display:block;font:500 15px/1.45 'Aptos','Segoe UI',system-ui,sans-serif;color:#162A3A;margin:0 0 12px;">Am funcționat mai mult pe:</label>
+  <div style="display:flex;flex-wrap:wrap;gap:10px;">
+    <label style="display:inline-flex;align-items:center;gap:9px;font:500 14.5px/1 'Aptos','Segoe UI',system-ui,sans-serif;color:#162A3A;cursor:pointer;padding:10px 16px;background:#FFFDF8;border:1px solid rgba(200,162,74,.3);border-radius:30px;"><input data-field="j2_pilot" type="checkbox" style="width:16px;height:16px;accent-color:#C8A24A;cursor:pointer;margin:0;">Pilot automat</label>
+    <label style="display:inline-flex;align-items:center;gap:9px;font:500 14.5px/1 'Aptos','Segoe UI',system-ui,sans-serif;color:#162A3A;cursor:pointer;padding:10px 16px;background:#FFFDF8;border:1px solid rgba(200,162,74,.3);border-radius:30px;"><input data-field="j2_prezenta" type="checkbox" style="width:16px;height:16px;accent-color:#C8A24A;cursor:pointer;margin:0;">Prezență conștientă</label>
+    <label style="display:inline-flex;align-items:center;gap:9px;font:500 14.5px/1 'Aptos','Segoe UI',system-ui,sans-serif;color:#162A3A;cursor:pointer;padding:10px 16px;background:#FFFDF8;border:1px solid rgba(200,162,74,.3);border-radius:30px;"><input data-field="j2_mixt" type="checkbox" style="width:16px;height:16px;accent-color:#C8A24A;cursor:pointer;margin:0;">Mixt</label>
+  </div>
+</section>
+
+<!-- ============ JURNAL ZIUA 3 ============ -->
+<section data-screen-label="Jurnal — Ziua 3" id="jurnal3" style="position:relative;overflow:hidden;width:100%;max-width:860px;margin:0 auto 38px;background:#FAF7EF;border:1px solid rgba(200,162,74,.22);border-radius:5px;box-shadow:0 18px 50px -28px rgba(22,42,58,.3);padding:60px 72px;">
+  <div style="display:flex;align-items:flex-start;gap:24px;margin:0 0 26px;">
+    <span style="font:600 72px/0.8 'Aptos Display','Aptos','Segoe UI',system-ui,sans-serif;color:rgba(200,162,74,.32);flex:none;">3</span>
+    <div style="padding-top:6px;">
+      <div style="font:700 11px/1 'Aptos','Segoe UI',system-ui,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:#C8A24A;margin:0 0 6px;">Jurnal de observare — Ziua 3</div>
+      <p style="font:400 14.5px/1.5 'Aptos','Segoe UI',system-ui,sans-serif;color:#7A7468;margin:0;">Completează în 2–3 minute. Scrie ce observi, nu ce crezi că ar trebui să observi.</p>
+    </div>
+  </div>
+  <div style="display:flex;align-items:center;gap:14px;margin:0 0 20px;max-width:340px;"><span style="font:600 15px/1 'Aptos Display','Aptos','Segoe UI',system-ui,sans-serif;color:#C8A24A;flex:none;letter-spacing:.04em;">Data</span><input data-field="j3_data" type="text" placeholder="ZZ / LL / AAAA" style="flex:1;font:400 15px/1 'Aptos','Segoe UI',system-ui,sans-serif;color:#162A3A;background:#FFFDF8;border:1px solid rgba(200,162,74,.32);border-radius:4px;padding:11px 14px;outline:none;" style-focus="border-color:#C8A24A;box-shadow:0 0 0 3px rgba(200,162,74,.14);"></div>
+
+  <div style="margin:0 0 18px;"><label style="display:block;font:500 15.5px/1.45 'Aptos','Segoe UI',system-ui,sans-serif;color:#162A3A;margin:0 0 9px;">Cum am revenit în prezent?</label><textarea data-field="j3_q1" rows="2" placeholder="Scrie ce observi…" style="display:block;width:100%;resize:none;overflow:hidden;font:400 15px/1.7 'Aptos','Segoe UI',system-ui,sans-serif;color:#2C3138;background:#FFFDF8;border:1px solid rgba(200,162,74,.32);border-radius:4px;padding:12px 15px;min-height:62px;outline:none;transition:border-color .15s,box-shadow .15s;" style-focus="border-color:#C8A24A;box-shadow:0 0 0 3px rgba(200,162,74,.14);"></textarea></div>
+  <div style="margin:0 0 22px;"><label style="display:block;font:500 15.5px/1.45 'Aptos','Segoe UI',system-ui,sans-serif;color:#162A3A;margin:0 0 9px;">Ce a fost diferit după revenire?</label><textarea data-field="j3_q2" rows="2" placeholder="Scrie ce observi…" style="display:block;width:100%;resize:none;overflow:hidden;font:400 15px/1.7 'Aptos','Segoe UI',system-ui,sans-serif;color:#2C3138;background:#FFFDF8;border:1px solid rgba(200,162,74,.32);border-radius:4px;padding:12px 15px;min-height:62px;outline:none;transition:border-color .15s,box-shadow .15s;" style-focus="border-color:#C8A24A;box-shadow:0 0 0 3px rgba(200,162,74,.14);"></textarea></div>
+
+  <label style="display:block;font:500 15px/1.45 'Aptos','Segoe UI',system-ui,sans-serif;color:#162A3A;margin:0 0 12px;">Am funcționat mai mult pe:</label>
+  <div style="display:flex;flex-wrap:wrap;gap:10px;">
+    <label style="display:inline-flex;align-items:center;gap:9px;font:500 14.5px/1 'Aptos','Segoe UI',system-ui,sans-serif;color:#162A3A;cursor:pointer;padding:10px 16px;background:#FFFDF8;border:1px solid rgba(200,162,74,.3);border-radius:30px;"><input data-field="j3_pilot" type="checkbox" style="width:16px;height:16px;accent-color:#C8A24A;cursor:pointer;margin:0;">Pilot automat</label>
+    <label style="display:inline-flex;align-items:center;gap:9px;font:500 14.5px/1 'Aptos','Segoe UI',system-ui,sans-serif;color:#162A3A;cursor:pointer;padding:10px 16px;background:#FFFDF8;border:1px solid rgba(200,162,74,.3);border-radius:30px;"><input data-field="j3_prezenta" type="checkbox" style="width:16px;height:16px;accent-color:#C8A24A;cursor:pointer;margin:0;">Prezență conștientă</label>
+    <label style="display:inline-flex;align-items:center;gap:9px;font:500 14.5px/1 'Aptos','Segoe UI',system-ui,sans-serif;color:#162A3A;cursor:pointer;padding:10px 16px;background:#FFFDF8;border:1px solid rgba(200,162,74,.3);border-radius:30px;"><input data-field="j3_mixt" type="checkbox" style="width:16px;height:16px;accent-color:#C8A24A;cursor:pointer;margin:0;">Mixt</label>
+  </div>
+</section>
+
+<!-- ============ REFLECȚIE DE INTEGRARE ============ -->
+<section data-screen-label="Reflecție de integrare" id="reflectie" style="position:relative;width:100%;max-width:860px;margin:0 auto 38px;background:#FAF7EF;border:1px solid rgba(200,162,74,.22);border-radius:5px;box-shadow:0 18px 50px -28px rgba(22,42,58,.3);padding:60px 72px;">
+  <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:20px;">
+    <div style="font:700 11px/1 'Aptos','Segoe UI',system-ui,sans-serif;letter-spacing:.28em;text-transform:uppercase;color:#C8A24A;">Inner Human Architecture™ Individual</div>
+    <span style="font:600 10px/1 'Aptos','Segoe UI',system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#7A7468;white-space:nowrap;">08 · Integrare</span>
+  </div>
+  <h2 style="font:600 46px/1.05 'Aptos Display','Aptos','Segoe UI',system-ui,sans-serif;color:#162A3A;margin:14px 0 6px;letter-spacing:-.01em;">Reflecție de integrare</h2>
+  <p style="font:500 italic 21px/1.4 'Aptos Display','Aptos','Segoe UI',system-ui,sans-serif;color:#C8A24A;margin:0 0 24px;">Ce devine vizibil după 3 zile?</p>
+  <p style="font:400 16px/1.7 'Aptos','Segoe UI',system-ui,sans-serif;color:#2C3138;margin:0 0 28px;max-width:620px;">Nu căuta o concluzie perfectă. Notează ce a devenit observabil.</p>
+
+  <div style="margin:0 0 18px;"><label style="display:block;font:500 15.5px/1.45 'Aptos','Segoe UI',system-ui,sans-serif;color:#162A3A;margin:0 0 9px;">Ce am observat în general despre unde se află atenția mea?</label><textarea data-field="ref_q1" rows="3" placeholder="Scrie ce a devenit observabil…" style="display:block;width:100%;resize:none;overflow:hidden;font:400 15px/1.7 'Aptos','Segoe UI',system-ui,sans-serif;color:#2C3138;background:#FFFDF8;border:1px solid rgba(200,162,74,.32);border-radius:4px;padding:12px 15px;min-height:84px;outline:none;transition:border-color .15s,box-shadow .15s;" style-focus="border-color:#C8A24A;box-shadow:0 0 0 3px rgba(200,162,74,.14);"></textarea></div>
+  <div style="margin:0 0 18px;"><label style="display:block;font:500 15.5px/1.45 'Aptos','Segoe UI',system-ui,sans-serif;color:#162A3A;margin:0 0 9px;">Ce observ acum despre atenția mea pe care nu o observam la început?</label><textarea data-field="ref_q2" rows="3" placeholder="Scrie ce a devenit observabil…" style="display:block;width:100%;resize:none;overflow:hidden;font:400 15px/1.7 'Aptos','Segoe UI',system-ui,sans-serif;color:#2C3138;background:#FFFDF8;border:1px solid rgba(200,162,74,.32);border-radius:4px;padding:12px 15px;min-height:84px;outline:none;transition:border-color .15s,box-shadow .15s;" style-focus="border-color:#C8A24A;box-shadow:0 0 0 3px rgba(200,162,74,.14);"></textarea></div>
+  <div style="margin:0;"><label style="display:block;font:500 15.5px/1.45 'Aptos','Segoe UI',system-ui,sans-serif;color:#162A3A;margin:0 0 9px;">Cum arată pilotul meu automat? În ce situații apare?</label><textarea data-field="ref_q3" rows="3" placeholder="Scrie ce a devenit observabil…" style="display:block;width:100%;resize:none;overflow:hidden;font:400 15px/1.7 'Aptos','Segoe UI',system-ui,sans-serif;color:#2C3138;background:#FFFDF8;border:1px solid rgba(200,162,74,.32);border-radius:4px;padding:12px 15px;min-height:84px;outline:none;transition:border-color .15s,box-shadow .15s;" style-focus="border-color:#C8A24A;box-shadow:0 0 0 3px rgba(200,162,74,.14);"></textarea></div>
+</section>
+
+<!-- ============ CE AM OBSERVAT DESPRE MINE ============ -->
+<section data-screen-label="Ce am observat despre mine" id="descoperit" style="position:relative;width:100%;max-width:860px;margin:0 auto 38px;background:#FAF7EF;border:1px solid rgba(200,162,74,.22);border-radius:5px;box-shadow:0 18px 50px -28px rgba(22,42,58,.3);padding:60px 72px;">
+  <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:20px;">
+    <div style="font:700 11px/1 'Aptos','Segoe UI',system-ui,sans-serif;letter-spacing:.28em;text-transform:uppercase;color:#C8A24A;">Inner Human Architecture™ Individual</div>
+    <span style="font:600 10px/1 'Aptos','Segoe UI',system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#7A7468;white-space:nowrap;">09 · Integrare</span>
+  </div>
+  <h2 style="font:600 44px/1.06 'Aptos Display','Aptos','Segoe UI',system-ui,sans-serif;color:#162A3A;margin:14px 0 26px;letter-spacing:-.01em;">Ce am observat despre mine în P01</h2>
+
+  <div style="margin:0 0 18px;"><label style="display:block;font:500 15.5px/1.45 'Aptos','Segoe UI',system-ui,sans-serif;color:#162A3A;margin:0 0 9px;">Atenția mea se află cel mai des în:</label><textarea data-field="disc_q1" rows="2" placeholder="…" style="display:block;width:100%;resize:none;overflow:hidden;font:400 15px/1.7 'Aptos','Segoe UI',system-ui,sans-serif;color:#2C3138;background:#FFFDF8;border:1px solid rgba(200,162,74,.32);border-radius:4px;padding:12px 15px;min-height:62px;outline:none;transition:border-color .15s,box-shadow .15s;" style-focus="border-color:#C8A24A;box-shadow:0 0 0 3px rgba(200,162,74,.14);"></textarea></div>
+  <div style="margin:0 0 18px;"><label style="display:block;font:500 15.5px/1.45 'Aptos','Segoe UI',system-ui,sans-serif;color:#162A3A;margin:0 0 9px;">Pilotul meu automat arată astfel:</label><textarea data-field="disc_q2" rows="2" placeholder="…" style="display:block;width:100%;resize:none;overflow:hidden;font:400 15px/1.7 'Aptos','Segoe UI',system-ui,sans-serif;color:#2C3138;background:#FFFDF8;border:1px solid rgba(200,162,74,.32);border-radius:4px;padding:12px 15px;min-height:62px;outline:none;transition:border-color .15s,box-shadow .15s;" style-focus="border-color:#C8A24A;box-shadow:0 0 0 3px rgba(200,162,74,.14);"></textarea></div>
+  <div style="margin:0 0 18px;"><label style="display:block;font:500 15.5px/1.45 'Aptos','Segoe UI',system-ui,sans-serif;color:#162A3A;margin:0 0 9px;">Revin în prezent cel mai ușor când:</label><textarea data-field="disc_q3" rows="2" placeholder="…" style="display:block;width:100%;resize:none;overflow:hidden;font:400 15px/1.7 'Aptos','Segoe UI',system-ui,sans-serif;color:#2C3138;background:#FFFDF8;border:1px solid rgba(200,162,74,.32);border-radius:4px;padding:12px 15px;min-height:62px;outline:none;transition:border-color .15s,box-shadow .15s;" style-focus="border-color:#C8A24A;box-shadow:0 0 0 3px rgba(200,162,74,.14);"></textarea></div>
+  <div style="margin:0 0 28px;"><label style="display:block;font:500 15.5px/1.45 'Aptos','Segoe UI',system-ui,sans-serif;color:#162A3A;margin:0 0 9px;">Cel mai important lucru descoperit în P01:</label><textarea data-field="disc_q4" rows="2" placeholder="…" style="display:block;width:100%;resize:none;overflow:hidden;font:400 15px/1.7 'Aptos','Segoe UI',system-ui,sans-serif;color:#2C3138;background:#FFFDF8;border:1px solid rgba(200,162,74,.32);border-radius:4px;padding:12px 15px;min-height:62px;outline:none;transition:border-color .15s,box-shadow .15s;" style-focus="border-color:#C8A24A;box-shadow:0 0 0 3px rgba(200,162,74,.14);"></textarea></div>
+
+  <div style="background:#162A3A;border-radius:5px;padding:30px 34px;margin:0 0 28px;text-align:center;">
+    <p style="font:500 italic 22px/1.45 'Aptos Display','Aptos','Segoe UI',system-ui,sans-serif;color:#FAF7EF;margin:0;">Observ unde este atenția mea. Recunosc pilotul automat. Observ mai repede când atenția mea părăsește prezentul.</p>
+  </div>
+
+  <div style="display:flex;gap:24px;flex-wrap:wrap;align-items:flex-end;">
+    <div style="flex:2;min-width:240px;"><label style="display:block;font:500 14px/1 'Aptos','Segoe UI',system-ui,sans-serif;color:#162A3A;margin:0 0 8px;">Semnătură</label><input data-field="disc_semnatura" type="text" placeholder="…" style="display:block;width:100%;font:400 15px/1 'Aptos','Segoe UI',system-ui,sans-serif;color:#162A3A;background:#FFFDF8;border:1px solid rgba(200,162,74,.32);border-radius:4px;padding:12px 15px;outline:none;" style-focus="border-color:#C8A24A;box-shadow:0 0 0 3px rgba(200,162,74,.14);"></div>
+    <div style="flex:1;min-width:160px;"><label style="display:block;font:500 14px/1 'Aptos','Segoe UI',system-ui,sans-serif;color:#162A3A;margin:0 0 8px;">Data</label><input data-field="disc_data" type="text" placeholder="ZZ / LL / AAAA" style="display:block;width:100%;font:400 15px/1 'Aptos','Segoe UI',system-ui,sans-serif;color:#162A3A;background:#FFFDF8;border:1px solid rgba(200,162,74,.32);border-radius:4px;padding:12px 15px;outline:none;" style-focus="border-color:#C8A24A;box-shadow:0 0 0 3px rgba(200,162,74,.14);"></div>
+  </div>
+</section>
+
+<!-- ============ AUTOEVALUARE ============ -->
+<section data-screen-label="Autoevaluare" id="autoeval" style="position:relative;width:100%;max-width:860px;margin:0 auto 38px;background:#FAF7EF;border:1px solid rgba(200,162,74,.22);border-radius:5px;box-shadow:0 18px 50px -28px rgba(22,42,58,.3);padding:60px 72px;">
+  <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:20px;">
+    <div style="font:700 11px/1 'Aptos','Segoe UI',system-ui,sans-serif;letter-spacing:.28em;text-transform:uppercase;color:#C8A24A;">Inner Human Architecture™ Individual</div>
+    <span style="font:600 10px/1 'Aptos','Segoe UI',system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#7A7468;white-space:nowrap;">10 · Evaluare</span>
+  </div>
+  <h2 style="font:600 46px/1.05 'Aptos Display','Aptos','Segoe UI',system-ui,sans-serif;color:#162A3A;margin:14px 0 4px;letter-spacing:-.01em;">Autoevaluare</h2>
+  <p style="font:500 italic 20px/1.4 'Aptos Display','Aptos','Segoe UI',system-ui,sans-serif;color:#C8A24A;margin:0 0 18px;">P01 — Observarea Atenției</p>
+  <div style="display:flex;gap:22px;flex-wrap:wrap;font:500 13px/1 'Aptos','Segoe UI',system-ui,sans-serif;color:#7A7468;margin:0 0 24px;">
+    <span><strong style="color:#162A3A;">0</strong> = Deloc</span><span><strong style="color:#162A3A;">5</strong> = Uneori</span><span><strong style="color:#162A3A;">10</strong> = În mod constant</span>
+  </div>
+
+  <div style="border-top:1.5px solid rgba(200,162,74,.4);">
+    <div style="display:flex;align-items:center;gap:16px;padding:15px 0;border-bottom:1px solid rgba(122,116,104,.16);"><span style="font:600 15px/1 'Aptos Display','Aptos','Segoe UI',system-ui,sans-serif;color:#C8A24A;width:22px;flex:none;text-align:center;">1</span><span style="flex:1;font:400 15px/1.45 'Aptos','Segoe UI',system-ui,sans-serif;color:#2C3138;">Observ unde este atenția mea în acest moment.</span><input data-field="ae1" data-autoeval type="text" inputmode="numeric" placeholder="–" style="width:58px;flex:none;text-align:center;font:600 17px/1 'Aptos Display','Aptos','Segoe UI',system-ui,sans-serif;color:#162A3A;background:#FFFDF8;border:1px solid rgba(200,162,74,.4);border-radius:4px;padding:9px 4px;outline:none;" style-focus="border-color:#C8A24A;box-shadow:0 0 0 3px rgba(200,162,74,.14);"></div>
+    <div style="display:flex;align-items:center;gap:16px;padding:15px 0;border-bottom:1px solid rgba(122,116,104,.16);"><span style="font:600 15px/1 'Aptos Display','Aptos','Segoe UI',system-ui,sans-serif;color:#C8A24A;width:22px;flex:none;text-align:center;">2</span><span style="flex:1;font:400 15px/1.45 'Aptos','Segoe UI',system-ui,sans-serif;color:#2C3138;">Îmi dau seama când funcționez pe pilot automat.</span><input data-field="ae2" data-autoeval type="text" inputmode="numeric" placeholder="–" style="width:58px;flex:none;text-align:center;font:600 17px/1 'Aptos Display','Aptos','Segoe UI',system-ui,sans-serif;color:#162A3A;background:#FFFDF8;border:1px solid rgba(200,162,74,.4);border-radius:4px;padding:9px 4px;outline:none;" style-focus="border-color:#C8A24A;box-shadow:0 0 0 3px rgba(200,162,74,.14);"></div>
+    <div style="display:flex;align-items:center;gap:16px;padding:15px 0;border-bottom:1px solid rgba(122,116,104,.16);"><span style="font:600 15px/1 'Aptos Display','Aptos','Segoe UI',system-ui,sans-serif;color:#C8A24A;width:22px;flex:none;text-align:center;">3</span><span style="flex:1;font:400 15px/1.45 'Aptos','Segoe UI',system-ui,sans-serif;color:#2C3138;">Pot descrie unde este atenția mea fără să mă judec.</span><input data-field="ae3" data-autoeval type="text" inputmode="numeric" placeholder="–" style="width:58px;flex:none;text-align:center;font:600 17px/1 'Aptos Display','Aptos','Segoe UI',system-ui,sans-serif;color:#162A3A;background:#FFFDF8;border:1px solid rgba(200,162,74,.4);border-radius:4px;padding:9px 4px;outline:none;" style-focus="border-color:#C8A24A;box-shadow:0 0 0 3px rgba(200,162,74,.14);"></div>
+    <div style="display:flex;align-items:center;gap:16px;padding:15px 0;border-bottom:1px solid rgba(122,116,104,.16);"><span style="font:600 15px/1 'Aptos Display','Aptos','Segoe UI',system-ui,sans-serif;color:#C8A24A;width:22px;flex:none;text-align:center;">4</span><span style="flex:1;font:400 15px/1.45 'Aptos','Segoe UI',system-ui,sans-serif;color:#2C3138;">Revin mai repede în prezent după ce observ că am plecat.</span><input data-field="ae4" data-autoeval type="text" inputmode="numeric" placeholder="–" style="width:58px;flex:none;text-align:center;font:600 17px/1 'Aptos Display','Aptos','Segoe UI',system-ui,sans-serif;color:#162A3A;background:#FFFDF8;border:1px solid rgba(200,162,74,.4);border-radius:4px;padding:9px 4px;outline:none;" style-focus="border-color:#C8A24A;box-shadow:0 0 0 3px rgba(200,162,74,.14);"></div>
+    <div style="display:flex;align-items:center;gap:16px;padding:15px 0;border-bottom:1px solid rgba(122,116,104,.16);"><span style="font:600 15px/1 'Aptos Display','Aptos','Segoe UI',system-ui,sans-serif;color:#C8A24A;width:22px;flex:none;text-align:center;">5</span><span style="flex:1;font:400 15px/1.45 'Aptos','Segoe UI',system-ui,sans-serif;color:#2C3138;">Pot observa experiența mea fără să încerc imediat să o schimb.</span><input data-field="ae5" data-autoeval type="text" inputmode="numeric" placeholder="–" style="width:58px;flex:none;text-align:center;font:600 17px/1 'Aptos Display','Aptos','Segoe UI',system-ui,sans-serif;color:#162A3A;background:#FFFDF8;border:1px solid rgba(200,162,74,.4);border-radius:4px;padding:9px 4px;outline:none;" style-focus="border-color:#C8A24A;box-shadow:0 0 0 3px rgba(200,162,74,.14);"></div>
+    <div style="display:flex;align-items:center;gap:16px;padding:15px 0;border-bottom:1px solid rgba(122,116,104,.16);"><span style="font:600 15px/1 'Aptos Display','Aptos','Segoe UI',system-ui,sans-serif;color:#C8A24A;width:22px;flex:none;text-align:center;">6</span><span style="flex:1;font:400 15px/1.45 'Aptos','Segoe UI',system-ui,sans-serif;color:#2C3138;">Recunosc mai repede momentele în care sunt absent din experiența prezentă.</span><input data-field="ae6" data-autoeval type="text" inputmode="numeric" placeholder="–" style="width:58px;flex:none;text-align:center;font:600 17px/1 'Aptos Display','Aptos','Segoe UI',system-ui,sans-serif;color:#162A3A;background:#FFFDF8;border:1px solid rgba(200,162,74,.4);border-radius:4px;padding:9px 4px;outline:none;" style-focus="border-color:#C8A24A;box-shadow:0 0 0 3px rgba(200,162,74,.14);"></div>
+    <div style="display:flex;align-items:center;gap:16px;padding:15px 0;border-bottom:1px solid rgba(122,116,104,.16);"><span style="font:600 15px/1 'Aptos Display','Aptos','Segoe UI',system-ui,sans-serif;color:#C8A24A;width:22px;flex:none;text-align:center;">7</span><span style="flex:1;font:400 15px/1.45 'Aptos','Segoe UI',system-ui,sans-serif;color:#2C3138;">Observ mai des unde este atenția mea pe parcursul zilei.</span><input data-field="ae7" data-autoeval type="text" inputmode="numeric" placeholder="–" style="width:58px;flex:none;text-align:center;font:600 17px/1 'Aptos Display','Aptos','Segoe UI',system-ui,sans-serif;color:#162A3A;background:#FFFDF8;border:1px solid rgba(200,162,74,.4);border-radius:4px;padding:9px 4px;outline:none;" style-focus="border-color:#C8A24A;box-shadow:0 0 0 3px rgba(200,162,74,.14);"></div>
+    <div style="display:flex;align-items:center;gap:16px;padding:15px 0;border-bottom:1px solid rgba(122,116,104,.16);"><span style="font:600 15px/1 'Aptos Display','Aptos','Segoe UI',system-ui,sans-serif;color:#C8A24A;width:22px;flex:none;text-align:center;">8</span><span style="flex:1;font:400 15px/1.45 'Aptos','Segoe UI',system-ui,sans-serif;color:#2C3138;">Am făcut opriri conștiente pentru a observa unde este atenția mea.</span><input data-field="ae8" data-autoeval type="text" inputmode="numeric" placeholder="–" style="width:58px;flex:none;text-align:center;font:600 17px/1 'Aptos Display','Aptos','Segoe UI',system-ui,sans-serif;color:#162A3A;background:#FFFDF8;border:1px solid rgba(200,162,74,.4);border-radius:4px;padding:9px 4px;outline:none;" style-focus="border-color:#C8A24A;box-shadow:0 0 0 3px rgba(200,162,74,.14);"></div>
+    <div style="display:flex;align-items:center;gap:16px;padding:15px 0;border-bottom:1.5px solid rgba(200,162,74,.4);"><span style="font:600 15px/1 'Aptos Display','Aptos','Segoe UI',system-ui,sans-serif;color:#C8A24A;width:22px;flex:none;text-align:center;">9</span><span style="flex:1;font:400 15px/1.45 'Aptos','Segoe UI',system-ui,sans-serif;color:#2C3138;">Am observat cel puțin un episod de pilot automat în fiecare zi.</span><input data-field="ae9" data-autoeval type="text" inputmode="numeric" placeholder="–" style="width:58px;flex:none;text-align:center;font:600 17px/1 'Aptos Display','Aptos','Segoe UI',system-ui,sans-serif;color:#162A3A;background:#FFFDF8;border:1px solid rgba(200,162,74,.4);border-radius:4px;padding:9px 4px;outline:none;" style-focus="border-color:#C8A24A;box-shadow:0 0 0 3px rgba(200,162,74,.14);"></div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px;">
+    <div style="background:#162A3A;border-radius:5px;padding:24px 28px;display:flex;justify-content:space-between;align-items:center;">
+      <span style="font:700 11px/1.3 'Aptos','Segoe UI',system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#D9BE6F;">Scor total<br>P1</span>
+      <span style="font:600 32px/1 'Aptos Display','Aptos','Segoe UI',system-ui,sans-serif;color:#FAF7EF;"><span id="autoTotal">0</span><span style="font-size:18px;color:rgba(244,239,228,.55);"> / 90</span></span>
+    </div>
+    <div style="background:#F4EFE4;border:1px solid rgba(200,162,74,.3);border-radius:5px;padding:24px 28px;display:flex;justify-content:space-between;align-items:center;">
+      <span style="font:700 11px/1.3 'Aptos','Segoe UI',system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#C8A24A;">Scor<br>mediu</span>
+      <span style="font:600 32px/1 'Aptos Display','Aptos','Segoe UI',system-ui,sans-serif;color:#162A3A;"><span id="autoAvg">0,0</span><span style="font-size:18px;color:#7A7468;"> / 10</span></span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ RESPIRO 3 ============ -->
+<section data-screen-label="Respiro" style="position:relative;overflow:hidden;width:100%;max-width:860px;margin:0 auto 38px;background:#162A3A;border-radius:5px;box-shadow:0 18px 50px -28px rgba(22,42,58,.45);padding:78px 72px;text-align:center;">
+  <img src="assets/logo-ghost.png" alt="" style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:300px;opacity:.05;pointer-events:none;">
+  <div style="position:relative;font:700 11px/1 'Aptos','Segoe UI',system-ui,sans-serif;letter-spacing:.34em;text-transform:uppercase;color:#C8A24A;margin-bottom:24px;">Întrebarea acestui pas</div>
+  <p style="position:relative;font:500 italic 40px/1.3 'Aptos Display','Aptos','Segoe UI',system-ui,sans-serif;color:#FAF7EF;margin:0 auto;max-width:560px;">„Unde este atenția<br>mea acum?”</p>
+  <div style="position:relative;width:42px;height:1px;background:rgba(200,162,74,.55);margin:28px auto 0;"></div>
+</section>
+
+<!-- ============ EVALUARE FINALĂ ============ -->
+<section data-screen-label="Evaluare finală și interpretare" id="final" style="position:relative;width:100%;max-width:860px;margin:0 auto 38px;background:#FAF7EF;border:1px solid rgba(200,162,74,.22);border-radius:5px;box-shadow:0 18px 50px -28px rgba(22,42,58,.3);padding:60px 72px;">
+  <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:20px;">
+    <div style="font:700 11px/1 'Aptos','Segoe UI',system-ui,sans-serif;letter-spacing:.28em;text-transform:uppercase;color:#C8A24A;">Inner Human Architecture™ Individual</div>
+    <span style="font:600 10px/1 'Aptos','Segoe UI',system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#7A7468;white-space:nowrap;">11 · Evaluare</span>
+  </div>
+  <h2 style="font:600 46px/1.05 'Aptos Display','Aptos','Segoe UI',system-ui,sans-serif;color:#162A3A;margin:14px 0 26px;letter-spacing:-.01em;">Evaluare finală și interpretare</h2>
+
+  <div style="background:#F4EFE4;border:1px solid rgba(200,162,74,.25);border-left:3px solid #C8A24A;border-radius:4px;padding:24px 26px;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;margin:0 0 16px;">
+    <div style="flex:1;min-width:260px;">
+      <div style="font:700 11.5px/1 'Aptos','Segoe UI',system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#C8A24A;margin:0 0 8px;">Evaluare finală</div>
+      <p style="font:400 16px/1.6 'Aptos','Segoe UI',system-ui,sans-serif;color:#2C3138;margin:0;">Pe o scală de la 0 la 10: cât de prezent mă consider acum?</p>
+    </div>
+    <div style="display:flex;align-items:baseline;gap:8px;">
+      <input data-field="eval_final" type="text" inputmode="numeric" placeholder="–" style="width:74px;text-align:center;font:600 26px/1 'Aptos Display','Aptos','Segoe UI',system-ui,sans-serif;color:#162A3A;background:#FFFDF8;border:1px solid rgba(200,162,74,.4);border-radius:4px;padding:12px 8px;outline:none;" style-focus="border-color:#C8A24A;box-shadow:0 0 0 3px rgba(200,162,74,.14);">
+      <span style="font:600 22px/1 'Aptos Display','Aptos','Segoe UI',system-ui,sans-serif;color:#7A7468;">/ 10</span>
+    </div>
+  </div>
+
+  <div style="margin:0 0 30px;">
+    <label style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;font:500 15.5px/1.45 'Aptos','Segoe UI',system-ui,sans-serif;color:#162A3A;margin:0 0 9px;">Nota mea de la evaluarea inițială: <span style="display:inline-flex;align-items:baseline;gap:4px;font:600 16px/1 'Aptos Display','Aptos','Segoe UI',system-ui,sans-serif;color:#C8A24A;background:#F4EFE4;border:1px solid rgba(200,162,74,.35);border-radius:30px;padding:6px 14px;"><span id="initialEcho">–</span> / 10</span> &nbsp;Ce diferență observ față de acea notă?</label>
+    <textarea data-field="final_diff" rows="2" placeholder="Scrie ce diferență observi…" style="display:block;width:100%;resize:none;overflow:hidden;font:400 15px/1.7 'Aptos','Segoe UI',system-ui,sans-serif;color:#2C3138;background:#FFFDF8;border:1px solid rgba(200,162,74,.32);border-radius:4px;padding:12px 15px;min-height:62px;outline:none;transition:border-color .15s,box-shadow .15s;" style-focus="border-color:#C8A24A;box-shadow:0 0 0 3px rgba(200,162,74,.14);"></textarea>
+  </div>
+
+  <div style="font:700 11.5px/1 'Aptos','Segoe UI',system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#C8A24A;margin:0 0 6px;">Interpretarea scorului</div>
+  <p style="font:400 15px/1.6 'Aptos','Segoe UI',system-ui,sans-serif;color:#7A7468;margin:0 0 18px;">Scorul reprezintă nivelul actual de observare, nu valoarea personală.</p>
+  <div style="display:flex;flex-direction:column;gap:12px;">
+    <div id="band1" data-band="1" style="display:flex;align-items:center;gap:18px;background:#F4EFE4;border:1px solid rgba(122,116,104,.2);border-radius:4px;padding:18px 22px;transition:border-color .2s,background .2s;">
+      <span style="font:600 16px/1 'Aptos Display','Aptos','Segoe UI',system-ui,sans-serif;color:#7A7468;width:62px;flex:none;">0–36</span>
+      <span style="flex:1;font:400 15px/1.5 'Aptos','Segoe UI',system-ui,sans-serif;color:#2C3138;">Ai început procesul de observare. Continuă practica.</span>
+    </div>
+    <div id="band2" data-band="2" style="display:flex;align-items:center;gap:18px;background:#F4EFE4;border:1px solid rgba(122,116,104,.2);border-radius:4px;padding:18px 22px;transition:border-color .2s,background .2s;">
+      <span style="font:600 16px/1 'Aptos Display','Aptos','Segoe UI',system-ui,sans-serif;color:#7A7468;width:62px;flex:none;">37–63</span>
+      <span style="flex:1;font:400 15px/1.5 'Aptos','Segoe UI',system-ui,sans-serif;color:#2C3138;">Observi din ce în ce mai clar unde se află atenția ta.</span>
+    </div>
+    <div id="band3" data-band="3" style="display:flex;align-items:center;gap:18px;background:#F4EFE4;border:1px solid rgba(122,116,104,.2);border-radius:4px;padding:18px 22px;transition:border-color .2s,background .2s;">
+      <span style="font:600 16px/1 'Aptos Display','Aptos','Segoe UI',system-ui,sans-serif;color:#7A7468;width:62px;flex:none;">64–90</span>
+      <span style="flex:1;font:400 15px/1.5 'Aptos','Segoe UI',system-ui,sans-serif;color:#2C3138;">Ai dezvoltat o capacitate solidă de observare a atenției și a prezenței.</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FINALIZAREA PASULUI ============ -->
+<section data-screen-label="Finalizarea pasului" id="finalizare" style="position:relative;width:100%;max-width:860px;margin:0 auto 38px;background:#FAF7EF;border:1px solid rgba(200,162,74,.22);border-radius:5px;box-shadow:0 18px 50px -28px rgba(22,42,58,.3);padding:60px 72px;">
+  <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:20px;">
+    <div style="font:700 11px/1 'Aptos','Segoe UI',system-ui,sans-serif;letter-spacing:.28em;text-transform:uppercase;color:#C8A24A;">Inner Human Architecture™ Individual</div>
+    <span style="font:600 10px/1 'Aptos','Segoe UI',system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#7A7468;white-space:nowrap;">Finalizare</span>
+  </div>
+  <h2 style="font:600 46px/1.05 'Aptos Display','Aptos','Segoe UI',system-ui,sans-serif;color:#162A3A;margin:14px 0 6px;letter-spacing:-.01em;">Finalizarea pasului</h2>
+  <p style="font:400 15.5px/1.6 'Aptos','Segoe UI',system-ui,sans-serif;color:#7A7468;margin:0 0 24px;max-width:640px;">Accesul la pasul următor nu depinde de scor. Accesul depinde de completarea activităților și de cel puțin 6 opriri conștiente în 3 zile.</p>
+
+  <div style="font:700 11.5px/1 'Aptos','Segoe UI',system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#C8A24A;margin:0 0 14px;">Pentru a finaliza P01, bifează:</div>
+  <div style="display:flex;flex-direction:column;gap:10px;margin:0 0 32px;">
+    <label style="display:flex;align-items:center;gap:13px;font:500 16px/1.4 'Aptos','Segoe UI',system-ui,sans-serif;color:#162A3A;cursor:pointer;background:#FFFDF8;border:1px solid rgba(200,162,74,.28);border-radius:4px;padding:14px 18px;"><input data-field="fin_lectie" type="checkbox" style="width:18px;height:18px;accent-color:#C8A24A;cursor:pointer;margin:0;flex:none;">Am parcurs lecția.</label>
+    <label style="display:flex;align-items:center;gap:13px;font:500 16px/1.4 'Aptos','Segoe UI',system-ui,sans-serif;color:#162A3A;cursor:pointer;background:#FFFDF8;border:1px solid rgba(200,162,74,.28);border-radius:4px;padding:14px 18px;"><input data-field="fin_exercitii" type="checkbox" style="width:18px;height:18px;accent-color:#C8A24A;cursor:pointer;margin:0;flex:none;">Am completat exercițiile.</label>
+    <label style="display:flex;align-items:center;gap:13px;font:500 16px/1.4 'Aptos','Segoe UI',system-ui,sans-serif;color:#162A3A;cursor:pointer;background:#FFFDF8;border:1px solid rgba(200,162,74,.28);border-radius:4px;padding:14px 18px;"><input data-field="fin_jurnal" type="checkbox" style="width:18px;height:18px;accent-color:#C8A24A;cursor:pointer;margin:0;flex:none;">Am completat jurnalul de observare.</label>
+    <label style="display:flex;align-items:center;gap:13px;font:500 16px/1.4 'Aptos','Segoe UI',system-ui,sans-serif;color:#162A3A;cursor:pointer;background:#FFFDF8;border:1px solid rgba(200,162,74,.28);border-radius:4px;padding:14px 18px;"><input data-field="fin_reflectie" type="checkbox" style="width:18px;height:18px;accent-color:#C8A24A;cursor:pointer;margin:0;flex:none;">Am completat reflecția de integrare.</label>
+    <label style="display:flex;align-items:center;gap:13px;font:500 16px/1.4 'Aptos','Segoe UI',system-ui,sans-serif;color:#162A3A;cursor:pointer;background:#FFFDF8;border:1px solid rgba(200,162,74,.28);border-radius:4px;padding:14px 18px;"><input data-field="fin_autoeval" type="checkbox" style="width:18px;height:18px;accent-color:#C8A24A;cursor:pointer;margin:0;flex:none;">Am completat autoevaluarea.</label>
+  </div>
+
+  <div style="background:#162A3A;border-radius:5px;padding:34px 38px;position:relative;overflow:hidden;">
+    <div style="font:700 11px/1 'Aptos','Segoe UI',system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#D9BE6F;margin:0 0 12px;">După completare, poți continua către</div>
+    <div style="font:600 34px/1.1 'Aptos Display','Aptos','Segoe UI',system-ui,sans-serif;color:#FAF7EF;margin:0 0 14px;">N1 · P02 — Atenția Mentală</div>
+    <p style="font:400 15px/1.65 'Aptos','Segoe UI',system-ui,sans-serif;color:rgba(244,239,228,.78);margin:0 0 22px;max-width:600px;">În P01 ai învățat să observi unde este atenția ta. În P02 vei lucra cu atenția mentală: unde merge, cum se mută și cum revine.</p>
+    <div style="display:flex;gap:14px;flex-wrap:wrap;">
+      <div style="flex:1;min-width:220px;background:rgba(244,239,228,.06);border:1px solid rgba(200,162,74,.3);border-radius:4px;padding:16px 18px;"><span style="font:700 11px/1 'Aptos','Segoe UI',system-ui,sans-serif;letter-spacing:.12em;color:#C8A24A;">P01</span><p style="font:500 italic 17px/1.35 'Aptos Display','Aptos','Segoe UI',system-ui,sans-serif;color:#FAF7EF;margin:6px 0 0;">Unde este atenția mea?</p></div>
+      <div style="flex:1;min-width:220px;background:rgba(244,239,228,.06);border:1px solid rgba(217,190,111,.45);border-radius:4px;padding:16px 18px;"><span style="font:700 11px/1 'Aptos','Segoe UI',system-ui,sans-serif;letter-spacing:.12em;color:#D9BE6F;">P02</span><p style="font:500 italic 17px/1.35 'Aptos Display','Aptos','Segoe UI',system-ui,sans-serif;color:#FAF7EF;margin:6px 0 0;">Unde merge atenția mentală?</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ NOTĂ DE UTILIZARE ============ -->
+<section data-screen-label="Notă de utilizare" id="nota" style="position:relative;width:100%;max-width:860px;margin:0 auto 38px;background:#FAF7EF;border:1px solid rgba(200,162,74,.22);border-radius:5px;box-shadow:0 18px 50px -28px rgba(22,42,58,.3);padding:56px 72px;">
+  <div style="font:700 11px/1 'Aptos','Segoe UI',system-ui,sans-serif;letter-spacing:.28em;text-transform:uppercase;color:#C8A24A;">Notă de utilizare</div>
+  <div style="height:1px;background:linear-gradient(90deg,rgba(200,162,74,.45),rgba(200,162,74,0));margin:18px 0 24px;"></div>
+  <div style="font:700 11.5px/1 'Aptos','Segoe UI',system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#C8A24A;margin:0 0 10px;">Material educațional</div>
+  <p style="font:400 15.5px/1.7 'Aptos','Segoe UI',system-ui,sans-serif;color:#2C3138;margin:0 0 14px;max-width:660px;">Acest workbook este un instrument educațional de auto-observare ghidată. Nu oferă evaluare clinică, diagnostic, tratament sau recomandări medicale.</p>
+  <p style="font:400 15.5px/1.7 'Aptos','Segoe UI',system-ui,sans-serif;color:#2C3138;margin:0 0 32px;max-width:660px;">Dacă treci prin dificultăți intense sau situații care îți afectează siguranța, caută sprijin calificat.</p>
+
+  <div style="display:flex;align-items:center;gap:18px;padding-top:26px;border-top:1px solid rgba(122,116,104,.2);">
+    <img src="assets/logo-gold.png" alt="" style="width:40px;height:40px;object-fit:contain;flex:none;opacity:.9;">
+    <div>
+      <p style="font:600 14px/1.4 'Aptos','Segoe UI',system-ui,sans-serif;color:#162A3A;margin:0;">© 2026 Adrian Iacob. Toate drepturile rezervate.</p>
+      <p style="font:400 12.5px/1.6 'Aptos','Segoe UI',system-ui,sans-serif;color:#7A7468;margin:5px 0 0;max-width:600px;">Acest material este destinat exclusiv utilizării personale a participantului. Copierea, distribuirea, reproducerea, traducerea, modificarea sau utilizarea comercială fără acordul scris al autorului este interzisă.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PAGES_END -->
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{
+  &quot;$preview&quot;: { &quot;width&quot;: 900, &quot;height&quot;: 700 },
+  &quot;showProgress&quot;: { &quot;editor&quot;: &quot;boolean&quot;, &quot;default&quot;: true, &quot;tsType&quot;: &quot;boolean&quot;, &quot;section&quot;: &quot;Comportament&quot; },
+  &quot;showRespiro&quot;: { &quot;editor&quot;: &quot;boolean&quot;, &quot;default&quot;: true, &quot;tsType&quot;: &quot;boolean&quot;, &quot;section&quot;: &quot;Comportament&quot; },
+  &quot;autoScore&quot;: { &quot;editor&quot;: &quot;boolean&quot;, &quot;default&quot;: true, &quot;tsType&quot;: &quot;boolean&quot;, &quot;section&quot;: &quot;Comportament&quot; }
+}">
+class Component extends DCLogic {
+  componentDidMount(){
+    const PFX = 'ihaN1P01:';
+    const fields = document.querySelectorAll('[data-field]');
+    fields.forEach(f => {
+      const key = PFX + f.getAttribute('data-field');
+      try {
+        const saved = localStorage.getItem(key);
+        if (f.type === 'checkbox' || f.type === 'radio') {
+          if (saved === '1') f.checked = true;
+          f.addEventListener('change', () => { try{localStorage.setItem(key, f.checked?'1':'0');}catch(e){} });
+        } else {
+          if (saved != null) f.value = saved;
+          const grow = () => { if(f.tagName==='TEXTAREA'){ f.style.height='auto'; f.style.height=(f.scrollHeight)+'px'; } };
+          f.addEventListener('input', () => { try{localStorage.setItem(key, f.value);}catch(e){} grow(); });
+          grow();
+        }
+      } catch(e){}
+    });
+
+    const ro = (n) => n.toLocaleString('ro-RO', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+    const recompute = () => {
+      const auto = this.props.autoScore !== false;
+      const t0 = document.getElementById('autoTotal');
+      const a0 = document.getElementById('autoAvg');
+      if (!auto) {
+        if (t0) t0.textContent = '–';
+        if (a0) a0.textContent = '–';
+        [1, 2, 3].forEach(b => { const el = document.getElementById('band' + b); if (el) { el.style.borderColor = 'rgba(122,116,104,.2)'; el.style.background = '#F4EFE4'; el.style.boxShadow = 'none'; } });
+        return;
+      }
+      let sum = 0;
+      document.querySelectorAll('[data-autoeval]').forEach(inp => {
+        let v = parseFloat(String(inp.value).replace(',', '.'));
+        if (!isNaN(v)) { v = Math.max(0, Math.min(10, v)); sum += v; }
+      });
+      const t = document.getElementById('autoTotal'); if (t) t.textContent = String(Math.round(sum));
+      const a = document.getElementById('autoAvg'); if (a) a.textContent = ro(sum / 9);
+      const active = sum <= 36 ? 1 : (sum <= 63 ? 2 : 3);
+      [1, 2, 3].forEach(b => {
+        const el = document.getElementById('band' + b); if (!el) return;
+        if (b === active && sum > 0) { el.style.borderColor = '#C8A24A'; el.style.background = '#FBF5E6'; el.style.boxShadow = 'inset 0 0 0 1px rgba(200,162,74,.45)'; }
+        else { el.style.borderColor = 'rgba(122,116,104,.2)'; el.style.background = '#F4EFE4'; el.style.boxShadow = 'none'; }
+      });
+    };
+    document.querySelectorAll('[data-autoeval]').forEach(inp => inp.addEventListener('input', recompute));
+    this._recompute = recompute;
+    recompute();
+
+    const echo = document.getElementById('initialEcho');
+    const setEcho = (val) => { if (echo) echo.textContent = (val && String(val).trim()) ? String(val).trim() : '–'; };
+    try { setEcho(localStorage.getItem('ihaN1P01:eval_initial')); } catch (e) {}
+    const evi = document.querySelector('[data-field="eval_initial"]');
+    if (evi) evi.addEventListener('input', () => setEcho(evi.value));
+
+    this._onScroll = () => {
+      const el = document.scrollingElement || document.documentElement;
+      const max = el.scrollHeight - el.clientHeight;
+      const p = max > 0 ? Math.min(1, Math.max(0, el.scrollTop / max)) : 0;
+      const bar = document.getElementById('ihaProgressFill');
+      if (bar) bar.style.transform = 'scaleX(' + p + ')';
+      const pct = document.getElementById('ihaPct');
+      if (pct) pct.textContent = Math.round(p * 100) + '%';
+    };
+    window.addEventListener('scroll', this._onScroll, { passive: true });
+    window.addEventListener('resize', this._onScroll, { passive: true });
+    setTimeout(this._onScroll, 60);
+    this.applyProps();
+  }
+  componentDidUpdate(){ this.applyProps(); if (this._recompute) this._recompute(); }
+  applyProps(){
+    const showProgress = this.props.showProgress !== false;
+    const showRespiro = this.props.showRespiro !== false;
+    const bar = document.getElementById('ihaTopbar');
+    if (bar) bar.style.display = showProgress ? 'flex' : 'none';
+    const doc = document.getElementById('ihaDoc');
+    if (doc) doc.style.paddingTop = showProgress ? '50px' : '14px';
+    document.querySelectorAll('section[data-screen-label="Respiro"]').forEach(s => { s.style.display = showRespiro ? '' : 'none'; });
+  }
+  componentWillUnmount(){
+    if (this._onScroll){ window.removeEventListener('scroll', this._onScroll); window.removeEventListener('resize', this._onScroll); }
+  }
+  renderVals(){ return {}; }
+}
+</script>
+</body>
+</html>
